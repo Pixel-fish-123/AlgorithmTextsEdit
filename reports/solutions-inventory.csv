@@ -1,0 +1,137 @@
+﻿folder,file,title,tags,difficulty,source_url,code_blocks,code_lines,full_template
+atcoder,atcoder/agc_028B_solution.md,agc_028B Removing Blocks 题解,笛卡尔树; 组合数学; 乘法逆元,,https://atcoder.jp/contests/agc028/tasks/agc028_b,3,96,yes
+ccpc_2025_invitation_zhengzhou,ccpc_2025_invitation_zhengzhou/G_solution.md,G 直径与最大独立集 题解,构造; 树的直径; 数学,,https://codeforces.com/gym/105941/problem/G,1,107,yes
+ccpc_2025_invitation_zhengzhou,ccpc_2025_invitation_zhengzhou/M_solution.md,M 川陀航空学院 题解,DFS; 贪心,,https://codeforces.com/gym/105941/problem/M,1,93,yes
+codeforces,codeforces/cf1748E_solution.md,cf1748E Yet Another Array Counting Problem 题解,计数DP; 笛卡尔树; 单调栈,CF 2300,https://codeforces.com/problemset/problem/1748/E,1,116,yes
+codeforces,codeforces/cf2260C_solution.md,"cf2260C Maximize XOR, Minimize Operations 题解",位运算; 构造,CF 1300,https://codeforces.com/problemset/problem/2260/C,1,82,yes
+codeforces,codeforces/cf2261A_solution.md,"cf2261A Hey, It's Me, Souvlakity 题解",博弈论,,https://codeforces.com/problemset/problem/2261/A,1,77,yes
+codeforces,codeforces/cf2261B_solution.md,cf2261B What's the Capital of France? 题解,位运算; 贪心; 数学,,https://codeforces.com/problemset/problem/2261/B,2,110,yes
+codeforces,codeforces/cf2261C_solution.md,cf2261C I Know About a Million Things 题解,博弈论,,https://codeforces.com/problemset/problem/2261/C,1,90,yes
+codeforces,codeforces/cf2261D_solution.md,"cf2261D Come Be My Friend, Don't Be So Scared (Easy Version) 题解",构造,,https://codeforces.com/problemset/problem/2261/D1,1,70,yes
+codeforces,codeforces/cf2266A_solution.md,cf2266A Good Contest 题解,贪心,,https://codeforces.com/problemset/problem/2266/A,1,65,yes
+codeforces,codeforces/cf2266B_solution.md,cf2266B Three Piles 题解,博弈论; 贪心,,https://codeforces.com/problemset/problem/2266/B,1,64,yes
+codeforces,codeforces/cf2266C_solution.md,"cf2266C AND, OR, Sort! 题解",枚举; 前缀和; 贪心,,https://codeforces.com/problemset/problem/2266/C,1,99,yes
+codeforces,codeforces/cf2266D_solution.md,cf2266D Falling Concrete 题解,构造; 排序,,https://codeforces.com/problemset/problem/2266/D,1,82,yes
+codeforces,codeforces/cf2267A_solution.md,cf2267A Turn Into a Palindrome 题解,贪心,,https://codeforces.com/problemset/problem/2267/A,1,71,yes
+codeforces,codeforces/cf2267B_solution.md,cf2267B Fashionable Array 题解,构造; 贪心,,https://codeforces.com/problemset/problem/2267/B,1,86,yes
+codeforces,codeforces/cf2267C_solution.md,cf2267C GCD Treasury 题解,数论; 贪心,,https://codeforces.com/problemset/problem/2267/C,1,95,yes
+codeforces,codeforces/cf2267D_solution.md,cf2267D Backrooms Hill 题解,贪心; 构造,,https://codeforces.com/problemset/problem/2267/D,1,96,yes
+codeforces,codeforces/gym100947C_solution.md,gym100947C Rotate It !! 题解,枚举,,https://codeforces.com/gym/100947/problem/C,1,81,yes
+codeforces,codeforces/gym101047D_solution.md,gym101047D Random walks in Thailand 题解,最短路; 概率期望; 排序,,https://codeforces.com/gym/101047/problem/D,1,123,yes
+codeforces,codeforces/gym101047F_solution.md,gym101047F Fighting the Rajasi 题解,反悔贪心; 排序; 堆,,https://codeforces.com/gym/101047/problem/F,1,124,yes
+codeforces,codeforces/gym101047M_solution.md,gym101047M Removing coins in Kem Kadrãn 题解,构造; 贪心,,https://codeforces.com/gym/101047/problem/M,1,110,yes
+codeforces,codeforces/gym101055C_solution.md,gym101055C It-miha 题解,二分; 莫比乌斯反演; 容斥原理,,https://codeforces.com/gym/101055/problem/C,1,87,yes
+codeforces,codeforces/gym101059B_solution.md,gym101059B Shift and Push 题解,贪心; 枚举,,https://codeforces.com/gym/101059/problem/B,1,87,yes
+codeforces,codeforces/gym101059D_solution.md,gym101059D Impressive Queries 题解,莫队; 分块; 树状数组,,https://codeforces.com/gym/101059/problem/D,1,184,yes
+codeforces,codeforces/gym101061F_solution.md,gym101061F Fairness 题解,线性DP,,https://codeforces.com/gym/101061/problem/F,1,90,yes
+codeforces,codeforces/gym101064F_solution.md,gym101064F Metal detector 题解,约瑟夫问题; 模拟,,https://codeforces.com/gym/101064/problem/F,1,103,yes
+codeforces,codeforces/gym101879C_solution.md,gym101879C Promenade by the lake 题解,构造; DFS,,https://codeforces.com/gym/101879/problem/C,1,143,yes
+codeforces,codeforces/gym101915G_solution.md,gym101915G Robots 题解,DFS; 树上问题; 排序; 双指针,,https://codeforces.com/gym/101915/problem/G,1,170,yes
+codeforces,codeforces/gym102307C_solution.md,gym102307C Common Subsequence 题解,位运算; 线性DP,,https://codeforces.com/gym/102307/problem/C,1,123,yes
+codeforces,codeforces/gym102307K_solution.md,gym102307K Kernel Of Love 题解,数论; 枚举,,https://codeforces.com/gym/102307/problem/K,1,64,yes
+codeforces,codeforces/gym102319E_solution.md,gym102319E Enegue's Enigmatic Lanterns 题解,交互; 数论,,https://codeforces.com/gym/102319/problem/E,1,299,yes
+codeforces,codeforces/gym102365C_solution.md,gym102365C Unjob Search 题解,交互; 树上问题; 枚举,,https://codeforces.com/gym/102365/problem/C,1,68,yes
+codeforces,codeforces/gym102829I_solution.md,gym102829I Luke's Math Problem 题解,组合数学,,https://codeforces.com/gym/102829/problem/I,1,100,yes
+codeforces,codeforces/gym103414B_solution.md,gym103414B Guess the Array 题解,交互; 构造; 前缀和,,https://codeforces.com/gym/103414/problem/B,1,100,yes
+codeforces,codeforces/gym103577L_solution.md,gym103577L Convert to heap 题解,树形DP; 背包DP,,https://codeforces.com/gym/103577/problem/L,1,120,yes
+codeforces,codeforces/gym104012E_solution.md,gym104012E Easily Distinguishable Triangles 题解,组合数学; 模拟,,https://codeforces.com/gym/104012/problem/E,1,131,yes
+codeforces,codeforces/gym104333A_solution.md,gym104333A Convolution XOR SUM 题解,位运算; 组合数学,,https://codeforces.com/gym/104333/problem/A,1,88,yes
+codeforces,codeforces/gym104381L_solution.md,gym104381L Walking to School 题解,最短路; 数学,,https://codeforces.com/gym/104381/problem/L,1,103,yes
+codeforces,codeforces/gym104518F_solution.md,gym104518F Vacation 题解,最小生成树; 欧拉回路; DFS; 并查集,,https://codeforces.com/gym/104518/problem/F,1,128,yes
+codeforces,codeforces/gym105109D_solution.md,gym105109D Counting Records 题解,矩阵快速幂; 乘法逆元; 数论,,https://codeforces.com/gym/105109/problem/D,1,126,yes
+codeforces,codeforces/gym105122A_solution.md,gym105122A Generator 题解,二分; 构造; 数学,,https://codeforces.com/gym/105122/problem/A,1,113,yes
+codeforces,codeforces/gym105477B_solution.md,gym105477B Russian Roller Coasters 题解,计数DP,,https://codeforces.com/gym/105477/problem/B,1,97,yes
+codeforces,codeforces/gym106235A_solution.md,gym106235A Athletes 题解,组合数学; 枚举,,https://codeforces.com/gym/106235/problem/A,1,114,yes
+codeforces,codeforces/gym106235B_solution.md,gym106235B Proof of Incorrectness 题解,交互; 状压DP; 构造,,https://codeforces.com/gym/106235/problem/B,1,165,yes
+codeforces,codeforces/gym106353C_solution.md,gym106353C Canal Crossing 题解,树上差分; 欧拉回路; DFS,,https://codeforces.com/gym/106353/problem/C,1,103,yes
+codeforces,codeforces/gym106356H_solution.md,gym106356H Pothchola 题解,位运算; 线性DP; 排序,,https://codeforces.com/gym/106356/problem/H,1,89,yes
+codeforces,codeforces/gym106565B_solution.md,gym106565B 排考场 题解,二分; 贪心,,https://codeforces.com/gym/106565/problem/B,1,91,yes
+codeforces,codeforces/gym106565D_solution.md,gym106565D 哦 搞错了 题解,构造; 位运算,,https://codeforces.com/gym/106565/problem/D,1,104,yes
+codeforces,codeforces/gym106603F_solution.md,gym106603F Knapsack One Million 题解,背包DP; 贪心; 概率期望,,https://codeforces.com/gym/106603/problem/F,1,90,yes
+codeforces,codeforces/gym106603H_solution.md,gym106603H Shell Shock 题解,贪心; 数学; 构造,,https://codeforces.com/gym/106603/problem/H,1,94,yes
+codeforces,codeforces/gym106611H_solution.md,gym106611H Hurricane Signal 题解,计算几何; 概率期望; 数学,,https://codeforces.com/gym/106611/problem/H,1,140,yes
+codeforces,codeforces/gym106611L_solution.md,gym106611L Linesweeper 题解,模拟; 贪心,,https://codeforces.com/gym/106611/problem/L,1,106,yes
+codeforces,codeforces/gym106646H_solution.md,gym106646H Handling Clarifications 题解,贪心; 堆; 线性DP,,https://codeforces.com/gym/106646/problem/H,1,126,yes
+codeforces,codeforces/gym106722D_solution.md,gym106722D Domain Expansion Abraham échate un hint 题解,交互; 构造; 双指针,,https://codeforces.com/gym/106722/problem/D,1,83,yes
+codeforces,codeforces/gym106728E_solution.md,gym106728E Elegant Slabstones Rearrangement 题解,模拟,,https://codeforces.com/gym/106728/problem/E,1,171,yes
+codeforces,codeforces/gym106728F_solution.md,gym106728F Escape Route 题解,最短路,,https://codeforces.com/gym/106728/problem/F,1,109,yes
+codeforces,codeforces/gym106732C_solution.md,gym106732C Rating 题解,贪心; 排序,,https://codeforces.com/gym/106732/problem/C,1,93,yes
+codeforces,codeforces/gym106733F_solution.md,gym106733F Coffee is Life 题解,贪心; 二分,,https://codeforces.com/gym/106733/problem/F,1,182,yes
+codeforces,codeforces/gym106744G_solution.md,gym106744G Uniform Change 题解,构造; 贪心,,https://codeforces.com/gym/106744/problem/G,1,74,yes
+codeforces,codeforces/gym106760D_solution.md,gym106760D Arena Paths 题解,构造; DFS,,https://codeforces.com/gym/106760/problem/D,1,119,yes
+codeforces,codeforces/gym106764H_solution.md,gym106764H Lemon Tang 题解,二分; 贪心; 差分; 单调队列,,https://codeforces.com/gym/106764/problem/H,1,151,yes
+codeforces,codeforces/gym106782D_solution.md,gym106782D Distinct Orders 题解,构造; DFS,,https://codeforces.com/gym/106782/problem/D,1,80,yes
+codeforces,codeforces/gym106782J_solution.md,gym106782J Janitor's Cart 题解,贪心; 前缀和,,https://codeforces.com/gym/106782/problem/J,1,73,yes
+codeforces,codeforces/gym106785F_solution.md,gym106785F Permutation Edit Distance 题解,树状数组; 贪心,,https://codeforces.com/gym/106785/problem/F,1,114,yes
+codeforces,codeforces/gym106785G_solution.md,gym106785G Illuminating Lights 题解,贪心; 枚举,,https://codeforces.com/gym/106785/problem/G,1,91,yes
+codeforces,codeforces/gym106788B_solution.md,gym106788B Beguiling Your Boss 题解,哈希; 随机化; 排序; 组合数学,,https://codeforces.com/gym/106788/problem/B,1,109,yes
+codeforces,codeforces/gym106795D_solution.md,gym106795D Monster Mash 题解,贪心; 构造; 同余,,https://codeforces.com/gym/106795/problem/D,1,92,yes
+codeforces,codeforces/gym106796I_solution.md,gym106796I I Don't Miss Pennies 题解,贪心; 数学; 同余,,https://codeforces.com/gym/106796/problem/I,1,76,yes
+codeforces,codeforces/gym106797B_solution.md,gym106797B Bye Bye Bilbo 题解,贪心; 树形DP,,https://codeforces.com/gym/106797/problem/B,1,90,yes
+codeforces,codeforces/gym106802F_solution.md,gym106802F Circular Minesweeper 题解,交互; 随机化; 构造,,https://codeforces.com/gym/106802/problem/F,1,172,yes
+codeforces,codeforces/gym106806D_solution.md,gym106806D Discception 题解,排序; 计算几何; 数学,,https://codeforces.com/gym/106806/problem/D,1,78,yes
+codeforces,codeforces/gym106806E_solution.md,gym106806E Endurtaka Mig 题解,KMP; 构造,,https://codeforces.com/gym/106806/problem/E,1,99,yes
+codeforces,codeforces/gym106821H_solution.md,gym106821H Popsicle Stick Game 题解,博弈论; 贪心; 排序,,https://codeforces.com/gym/106821/problem/H,1,105,yes
+codeforces,codeforces/gym106825D_solution.md,gym106825D Energetic Cook 题解,二分; 贪心,,https://codeforces.com/gym/106825/problem/D,1,106,yes
+greedy_tuition,greedy_tuition/1_solution.md,1 线段重合 题解,贪心; 扫描线; 堆; 排序,,https://www.nowcoder.com/practice/1ae8d0b6bb4e4bcdbf64ec491f63fc37,1,81,yes
+greedy_tuition,greedy_tuition/2_solution.md,2 P1090 [NOIP 2004 提高组] 合并果子 题解,贪心; 堆,,https://www.luogu.com.cn/problem/P1090,1,71,yes
+greedy_tuition,greedy_tuition/3_solution.md,3 P6033 [NOIP 2004 提高组] 合并果子 加强版 题解,贪心; 单调队列,,https://www.luogu.com.cn/problem/P6033,1,120,yes
+greedy_tuition,greedy_tuition/4_solution.md,4 知识竞赛 题解,排序; 贪心; 前缀和,,https://www.nowcoder.com/practice/2a9089ea7e5b474fa8f688eae76bc050,1,86,yes
+greedy_tuition,greedy_tuition/5_solution.md,5 P1012 [NOIP 1998 提高组] 拼数 题解,贪心; 排序,,https://www.luogu.com.cn/problem/P1012,1,69,yes
+greedy_tuition,greedy_tuition/6_solution.md,6 P1080 [NOIP 2012 提高组] 国王游戏 题解,贪心; 排序,,https://www.luogu.com.cn/problem/P1080,1,74,yes
+greedy_tuition,greedy_tuition/7_solution.md,7 P1109 学生分组 题解,贪心,,https://www.luogu.com.cn/problem/P1109,1,95,yes
+hdu,hdu/hdu4614_solution.md,hdu4614 Vases and Flowers 题解,线段树; 二分,,https://acm.hdu.edu.cn/showproblem.php?pid=4614,1,192,yes
+icpc_2024_online_ver2,icpc_2024_online_ver2/I_solution.md,I Strange Binary 题解,构造; 位运算,,,1,92,yes
+icpc_2025_henan,icpc_2025_henan/B_solution.md,B 最大popcount 题解,位运算; 贪心,,https://ac.nowcoder.com/acm/contest/135822/B,1,78,yes
+icpc_2025_henan,icpc_2025_henan/C_solution.md,C 点对统计 题解,并查集; 排序,,https://ac.nowcoder.com/acm/contest/135822/C,1,138,yes
+icpc_2025_henan,icpc_2025_henan/L_solution.md,L 编辑器 题解,模拟,,https://ac.nowcoder.com/acm/contest/135822/L,1,190,yes
+icpc_2025_online_ver2,icpc_2025_online_ver2/C_solution.md,C Jiaxun! 题解,最小割; 网络流; 二分图,,,1,77,yes
+icpc_2026_online_ver1,icpc_2026_online_ver1/A_solution.md,A Recall 题解,贪心; 栈,,,1,100,yes
+icpc_2026_online_ver1,icpc_2026_online_ver1/C_solution.md,C Permutation Inversions 题解,拓扑排序; 堆,,,1,117,yes
+icpc_2026_online_ver1,icpc_2026_online_ver1/L_solution.md,L Longest Common Prefix 题解,Trie; 枚举,,,1,89,yes
+icpc_2026_online_ver2,icpc_2026_online_ver2/K_solution.md,K MEX 题解,枚举; 二分图,,,1,133,yes
+leetcode,leetcode/leetcode421_solution.md,leetcode421 数组中两个数的最大异或值 题解,0-1Trie; Trie; 位运算; 贪心,,https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/,1,121,yes
+leetcode,leetcode/leetcode572_solution.md,leetcode572 另一棵树的子树 题解,KMP; DFS,,https://leetcode.cn/problems/subtree-of-another-tree/,2,154,yes
+leetcode,leetcode/leetcode699_solution.md,leetcode699 掉落的方块 题解,线段树; 离散化; 排序; 二分,,https://leetcode.cn/problems/falling-squares/,1,192,yes
+luogu,luogu/P1115_solution.md,P1115 最大子段和 题解,线性DP,普及-,https://www.luogu.com.cn/problem/P1115,1,70,yes
+luogu,luogu/P1126_solution.md,P1126 [CERC1996] 机器人搬重物 题解,BFS,普及+/提高-,https://www.luogu.com.cn/problem/P1126,1,134,yes
+luogu,luogu/P11768_solution.md,P11768 破自行车 题解,贪心; 枚举,普及-,https://www.luogu.com.cn/problem/P11768,1,75,yes
+luogu,luogu/P11769_solution.md,P11769 歌唱练习 题解,前缀和; 差分,普及+/提高-,https://www.luogu.com.cn/problem/P11769,1,80,yes
+luogu,luogu/P1377_solution.md,P1377 [TJOI2011] 树的序 题解,笛卡尔树; 拓扑排序,提高,https://www.luogu.com.cn/problem/P1377,1,97,yes
+luogu,luogu/P1395_solution.md,P1395 会议 题解,树的重心; DFS,普及,https://www.luogu.com.cn/problem/P1395,1,83,yes
+luogu,luogu/P1435_solution.md,P1435 [IOI 2000] 回文字串 题解,区间DP,普及,https://www.luogu.com.cn/problem/P1435,1,72,yes
+luogu,luogu/P1525_solution.md,P1525 [NOIP 2010 提高组] 关押罪犯 题解,二分图; 带权并查集; 并查集; 二分,普及+/提高-,https://www.luogu.com.cn/problem/P1525,2,245,yes
+luogu,luogu/P17333_solution.md,P17333 「TPOI-2C」Secret Illumination 题解,二分; 构造,提高,https://www.luogu.com.cn/problem/P17333,1,120,yes
+luogu,luogu/P2197_solution.md,P2197 【模板】Nim 游戏 题解,博弈论; 位运算,普及+/提高-,https://www.luogu.com.cn/problem/P2197,1,68,yes
+luogu,luogu/P2252_solution.md,P2252 【模板】威佐夫博弈 / [SHOI2002] 取石子游戏 题解,博弈论; 数论,省选/NOI-,https://www.luogu.com.cn/problem/P2252,1,66,yes
+luogu,luogu/P3157_solution.md,P3157 [CQOI2011] 动态逆序对 题解,CDQ分治; 树状数组,省选/NOI-,https://www.luogu.com.cn/problem/P3157,1,147,yes
+luogu,luogu/P3375_solution.md,P3375 【模板】KMP 题解,KMP,普及+/提高-,https://www.luogu.com.cn/problem/P3375,1,118,yes
+luogu,luogu/P3379(tarjan)_solution.md,P3379(tarjan) 【模板】最近公共祖先（LCA）（Tarjan 离线做法） 题解,LCA; Tarjan; 并查集,普及,https://www.luogu.com.cn/problem/P3379,1,89,yes
+luogu,luogu/P3379_solution.md,P3379 【模板】最近公共祖先（LCA） 题解,LCA; 倍增; 树上问题,普及,https://www.luogu.com.cn/problem/P3379,1,102,yes
+luogu,luogu/P3384_solution.md,P3384 【模板】重链剖分 / 树链剖分 题解,树链剖分; 线段树,提高+/省选-,https://www.luogu.com.cn/problem/P3384,2,207,yes
+luogu,luogu/P3385_solution.md,P3385 【模板】负环 题解,最短路,普及,https://www.luogu.com.cn/problem/P3385,1,91,yes
+luogu,luogu/P3469_solution.md,P3469 [POI 2008] BLO-Blockade 题解,Tarjan; 割点与桥; DFS,提高,https://www.luogu.com.cn/problem/P3469,1,105,yes
+luogu,luogu/P3810_solution.md,P3810 【模板】三维偏序 / 陌上花开 题解,CDQ分治; 树状数组,提高+/省选-,https://www.luogu.com.cn/problem/P3810,1,144,yes
+luogu,luogu/P3812_solution.md,P3812 【模板】线性基 题解,线性基; 高斯消元,提高,https://www.luogu.com.cn/problem/P3812,1,88,yes
+luogu,luogu/P4279_solution.md,P4279 [SHOI2008] 小约翰的游戏 题解,博弈论,提高,https://www.luogu.com.cn/problem/P4279,1,78,yes
+luogu,luogu/P4391_solution.md,P4391 [BalticOI 2009] Radio Transmission 题解,KMP,普及+/提高-,https://www.luogu.com.cn/problem/P4391,1,85,yes
+luogu,luogu/P4556_solution.md,P4556 【模板】线段树合并 / [Vani 有约会] 雨天的尾巴 题解,线段树合并; 权值线段树; 树上差分,提高+/省选-,https://www.luogu.com.cn/problem/P4556,1,180,yes
+luogu,luogu/P4782_solution.md,P4782 【模板】2-SAT 题解,2-SAT; 强连通分量; Tarjan,提高,https://www.luogu.com.cn/problem/P4782,1,150,yes
+luogu,luogu/P4824_solution.md,P4824 [USACO15FEB] Censoring S 题解,KMP; 栈,提高,https://www.luogu.com.cn/problem/P4824,1,121,yes
+luogu,luogu/P5782_solution.md,P5782 [POI 2001 R2] 和平委员会 题解,2-SAT; 强连通分量; Tarjan,提高,https://www.luogu.com.cn/problem/P5782,1,136,yes
+luogu,luogu/P5854_solution.md,P5854 【模板】笛卡尔树 题解,笛卡尔树; 单调栈,普及+/提高-,https://www.luogu.com.cn/problem/P5854,1,90,yes
+luogu,luogu/P5908_solution.md,P5908 猫猫和企鹅 题解,DFS; 树上问题,普及-,https://www.luogu.com.cn/problem/P5908,1,64,yes
+luogu,luogu/P6175_solution.md,P6175 无向图的最小环问题 题解,最短路; 枚举,普及,https://www.luogu.com.cn/problem/P6175,1,95,yes
+luogu,luogu/P6453_solution.md,P6453 [COCI 2008/2009 #4] PERIODNI 题解,笛卡尔树; 树形DP; 组合数学,省选/NOI-,https://www.luogu.com.cn/problem/P6453,1,165,yes
+luogu,luogu/P6487_solution.md,P6487 [COCI 2010/2011 #4] HRPA 题解,博弈论; 数论,NOI/NOI+/CTS,https://www.luogu.com.cn/problem/P6487,1,84,yes
+luogu,luogu/P8435_solution.md,P8435 【模板】点双连通分量 题解,Tarjan; 双连通分量,普及+/提高-,https://www.luogu.com.cn/problem/P8435,1,146,yes
+luogu,luogu/P8436_solution.md,P8436 【模板】边双连通分量 题解,Tarjan; 割点与桥; 双连通分量,普及+/提高-,https://www.luogu.com.cn/problem/P8436,1,134,yes
+luogu,luogu/SP18185_solution.md,SP18185 GIVEAWAY - Give Away 题解,分块,提高,https://www.luogu.com.cn/problem/SP18185,1,157,yes
+nowcoder,nowcoder/nowcoder_pt1_solution.md,nowcoder_pt1 接头密匙 题解,Trie; 差分,,https://www.nowcoder.com/practice/c552d3b4dfda49ccb883a6371d9a6932,1,128,yes
+nowcoder_summer_holiday_competition3,nowcoder_summer_holiday_competition3/G_solution.md,G Grid Marking 题解,差分; 前缀和,,,1,132,yes
+nowcoder_summer_holiday_competition4,nowcoder_summer_holiday_competition4/B_solution.md,B Quadratic Residue 题解,构造; 同余; 数论,,,1,75,yes
+nowcoder_summer_holiday_competition6,nowcoder_summer_holiday_competition6/G_solution.md,G 图上博弈 题解,博弈论; BFS,,,1,114,yes
+nowcoder_summer_holiday_competition7,nowcoder_summer_holiday_competition7/A_solution.md,A 入侵天使领域行动 题解,位运算; 贪心,,,1,92,yes
+nowcoder_summer_holiday_competition7,nowcoder_summer_holiday_competition7/K_solution.md,K D-Mail Institution Codes 题解,模拟,,,1,129,yes
+nowcoder_summer_holiday_competition7,nowcoder_summer_holiday_competition7/L_solution.md,L Bobo and Modulo 题解,中国剩余定理; 数论; 枚举,,,1,68,yes
+original_problems,original_problems/U746948_solution.md,U746948 食堂调度方案设计 题解,线性DP; 枚举,普及+/提高-,https://www.luogu.com.cn/problem/U746948,1,119,yes

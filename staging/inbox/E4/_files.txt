@@ -1,0 +1,17 @@
+codeforces/gym106733F_solution.md
+codeforces/gym106744G_solution.md
+codeforces/gym106760D_solution.md
+codeforces/gym106764H_solution.md
+codeforces/gym106782D_solution.md
+codeforces/gym106782J_solution.md
+codeforces/gym106785F_solution.md
+codeforces/gym106785G_solution.md
+codeforces/gym106788B_solution.md
+codeforces/gym106795D_solution.md
+codeforces/gym106796I_solution.md
+codeforces/gym106797B_solution.md
+codeforces/gym106802F_solution.md
+codeforces/gym106806D_solution.md
+codeforces/gym106806E_solution.md
+codeforces/gym106821H_solution.md
+codeforces/gym106825D_solution.md

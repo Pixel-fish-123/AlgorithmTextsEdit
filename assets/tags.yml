@@ -1,0 +1,677 @@
+version: 1
+source: D:/MyProject/acm-icpc/solutions
+tags:
+  贪心:
+    group: 思想
+    targets:
+    - new
+    proposed: 贪心
+    count: 40
+    examples:
+    - ccpc_2025_invitation_zhengzhou/M_solution.md
+    - codeforces/cf2261B_solution.md
+    - codeforces/cf2266A_solution.md
+  构造:
+    group: 思想
+    targets:
+    - new
+    proposed: 构造
+    count: 23
+    examples:
+    - ccpc_2025_invitation_zhengzhou/G_solution.md
+    - codeforces/cf2260C_solution.md
+    - codeforces/cf2261D_solution.md
+  排序:
+    group: 基础
+    targets:
+    - '2.1'
+    - '2.3'
+    count: 15
+    examples:
+    - codeforces/cf2266D_solution.md
+    - codeforces/gym101047D_solution.md
+    - codeforces/gym101047F_solution.md
+  枚举:
+    group: 思想
+    targets:
+    - '2.5'
+    proposed: 枚举与搜索
+    count: 13
+    examples:
+    - codeforces/cf2266C_solution.md
+    - codeforces/gym100947C_solution.md
+    - codeforces/gym101059B_solution.md
+  DFS:
+    group: 图论
+    targets:
+    - new
+    proposed: DFS
+    count: 11
+    examples:
+    - ccpc_2025_invitation_zhengzhou/M_solution.md
+    - codeforces/gym101879C_solution.md
+    - codeforces/gym101915G_solution.md
+  位运算:
+    group: 技巧
+    targets:
+    - new
+    proposed: 位运算技巧
+    count: 11
+    examples:
+    - codeforces/cf2260C_solution.md
+    - codeforces/cf2261B_solution.md
+    - codeforces/gym102307C_solution.md
+  二分:
+    group: 基础
+    targets:
+    - '2.4'
+    count: 10
+    examples:
+    - codeforces/gym101055C_solution.md
+    - codeforces/gym105122A_solution.md
+    - codeforces/gym106565B_solution.md
+  博弈论:
+    group: 博弈
+    targets:
+    - '5.5'
+    - '5.6'
+    count: 9
+    examples:
+    - codeforces/cf2261A_solution.md
+    - codeforces/cf2261C_solution.md
+    - codeforces/cf2266B_solution.md
+  数学:
+    group: 数学
+    targets:
+    - new
+    proposed: 数学技巧
+    count: 8
+    examples:
+    - ccpc_2025_invitation_zhengzhou/G_solution.md
+    - codeforces/cf2261B_solution.md
+    - codeforces/gym104381L_solution.md
+  数论:
+    group: 数学
+    targets:
+    - new
+    proposed: 数论技巧
+    count: 8
+    examples:
+    - codeforces/cf2267C_solution.md
+    - codeforces/gym102307K_solution.md
+    - codeforces/gym102319E_solution.md
+  组合数学:
+    group: 数学
+    targets:
+    - new
+    proposed: 组合数学
+    count: 7
+    examples:
+    - atcoder/agc_028B_solution.md
+    - codeforces/gym102829I_solution.md
+    - codeforces/gym104012E_solution.md
+  前缀和:
+    group: 基础
+    targets:
+    - '1.5'
+    count: 6
+    examples:
+    - codeforces/cf2266C_solution.md
+    - codeforces/gym103414B_solution.md
+    - codeforces/gym106782J_solution.md
+  线性DP:
+    group: DP
+    targets:
+    - new
+    proposed: 线性 DP
+    count: 6
+    examples:
+    - codeforces/gym101061F_solution.md
+    - codeforces/gym102307C_solution.md
+    - codeforces/gym106356H_solution.md
+  模拟:
+    group: 思想
+    targets:
+    - new
+    proposed: 模拟
+    count: 6
+    examples:
+    - codeforces/gym101064F_solution.md
+    - codeforces/gym104012E_solution.md
+    - codeforces/gym106611L_solution.md
+  交互:
+    group: 思想
+    targets:
+    - new
+    proposed: 交互题
+    count: 6
+    examples:
+    - codeforces/gym102319E_solution.md
+    - codeforces/gym102365C_solution.md
+    - codeforces/gym103414B_solution.md
+  Tarjan:
+    group: 图论
+    targets:
+    - '4.3'
+    - '4.4'
+    - '4.6'
+    count: 6
+    examples:
+    - luogu/P3379(tarjan)_solution.md
+    - luogu/P3469_solution.md
+    - luogu/P4782_solution.md
+  笛卡尔树:
+    group: 数据结构
+    targets:
+    - '3.14'
+    count: 5
+    examples:
+    - atcoder/agc_028B_solution.md
+    - codeforces/cf1748E_solution.md
+    - luogu/P1377_solution.md
+  最短路:
+    group: 图论
+    targets:
+    - '4.1'
+    count: 5
+    examples:
+    - codeforces/gym101047D_solution.md
+    - codeforces/gym104381L_solution.md
+    - codeforces/gym106728F_solution.md
+  堆:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 堆与优先队列
+    count: 5
+    examples:
+    - codeforces/gym101047F_solution.md
+    - codeforces/gym106646H_solution.md
+    - greedy_tuition/1_solution.md
+  KMP:
+    group: 字符串
+    targets:
+    - '6.1'
+    count: 5
+    examples:
+    - codeforces/gym106806E_solution.md
+    - leetcode/leetcode572_solution.md
+    - luogu/P3375_solution.md
+  树状数组:
+    group: 数据结构
+    targets:
+    - '3.11'
+    count: 4
+    examples:
+    - codeforces/gym101059D_solution.md
+    - codeforces/gym106785F_solution.md
+    - luogu/P3157_solution.md
+  树上问题:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 树上问题
+    count: 4
+    examples:
+    - codeforces/gym101915G_solution.md
+    - codeforces/gym102365C_solution.md
+    - luogu/P3379_solution.md
+  并查集:
+    group: 图论
+    targets:
+    - new
+    proposed: 并查集
+    count: 4
+    examples:
+    - codeforces/gym104518F_solution.md
+    - icpc_2025_henan/C_solution.md
+    - luogu/P1525_solution.md
+  差分:
+    group: 基础
+    targets:
+    - '1.5'
+    count: 4
+    examples:
+    - codeforces/gym106764H_solution.md
+    - luogu/P11769_solution.md
+    - nowcoder/nowcoder_pt1_solution.md
+  概率期望:
+    group: 数学
+    targets:
+    - new
+    proposed: 概率与期望
+    count: 3
+    examples:
+    - codeforces/gym101047D_solution.md
+    - codeforces/gym106603F_solution.md
+    - codeforces/gym106611H_solution.md
+  树形DP:
+    group: DP
+    targets:
+    - new
+    proposed: 树形 DP
+    count: 3
+    examples:
+    - codeforces/gym103577L_solution.md
+    - codeforces/gym106797B_solution.md
+    - luogu/P6453_solution.md
+  同余:
+    group: 数学
+    targets:
+    - new
+    proposed: 同余与逆元
+    canonical: 数论
+    count: 3
+    examples:
+    - codeforces/gym106795D_solution.md
+    - codeforces/gym106796I_solution.md
+    - nowcoder_summer_holiday_competition4/B_solution.md
+  线段树:
+    group: 数据结构
+    targets:
+    - '3.10'
+    count: 3
+    examples:
+    - hdu/hdu4614_solution.md
+    - leetcode/leetcode699_solution.md
+    - luogu/P3384_solution.md
+  二分图:
+    group: 图论
+    targets:
+    - new
+    proposed: 二分图
+    count: 3
+    examples:
+    - icpc_2025_online_ver2/C_solution.md
+    - icpc_2026_online_ver2/K_solution.md
+    - luogu/P1525_solution.md
+  Trie:
+    group: 字符串
+    targets:
+    - '6.2'
+    count: 3
+    examples:
+    - icpc_2026_online_ver1/L_solution.md
+    - leetcode/leetcode421_solution.md
+    - nowcoder/nowcoder_pt1_solution.md
+  乘法逆元:
+    group: 数学
+    targets:
+    - new
+    proposed: 同余与逆元
+    canonical: 数论
+    count: 2
+    examples:
+    - atcoder/agc_028B_solution.md
+    - codeforces/gym105109D_solution.md
+  计数DP:
+    group: DP
+    targets:
+    - new
+    proposed: 计数 DP
+    count: 2
+    examples:
+    - codeforces/cf1748E_solution.md
+    - codeforces/gym105477B_solution.md
+  单调栈:
+    group: 数据结构
+    targets:
+    - '3.4'
+    count: 2
+    examples:
+    - codeforces/cf1748E_solution.md
+    - luogu/P5854_solution.md
+  分块:
+    group: 数据结构
+    targets:
+    - '3.8'
+    count: 2
+    examples:
+    - codeforces/gym101059D_solution.md
+    - luogu/SP18185_solution.md
+  双指针:
+    group: 基础
+    targets:
+    - '1.6'
+    count: 2
+    examples:
+    - codeforces/gym101915G_solution.md
+    - codeforces/gym106722D_solution.md
+  背包DP:
+    group: DP
+    targets:
+    - new
+    proposed: 背包 DP
+    count: 2
+    examples:
+    - codeforces/gym103577L_solution.md
+    - codeforces/gym106603F_solution.md
+  欧拉回路:
+    group: 图论
+    targets:
+    - new
+    proposed: 欧拉回路
+    count: 2
+    examples:
+    - codeforces/gym104518F_solution.md
+    - codeforces/gym106353C_solution.md
+  树上差分:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 树上差分
+    canonical: 树上问题
+    count: 2
+    examples:
+    - codeforces/gym106353C_solution.md
+    - luogu/P4556_solution.md
+  计算几何:
+    group: 数学
+    targets:
+    - new
+    proposed: 计算几何
+    count: 2
+    examples:
+    - codeforces/gym106611H_solution.md
+    - codeforces/gym106806D_solution.md
+  单调队列:
+    group: 数据结构
+    targets:
+    - '3.6'
+    count: 2
+    examples:
+    - codeforces/gym106764H_solution.md
+    - greedy_tuition/3_solution.md
+  随机化:
+    group: 思想
+    targets:
+    - new
+    proposed: 随机化
+    count: 2
+    examples:
+    - codeforces/gym106788B_solution.md
+    - codeforces/gym106802F_solution.md
+  栈:
+    group: 数据结构
+    targets:
+    - '3.1'
+    count: 2
+    examples:
+    - icpc_2026_online_ver1/A_solution.md
+    - luogu/P4824_solution.md
+  拓扑排序:
+    group: 图论
+    targets:
+    - new
+    proposed: 拓扑排序
+    count: 2
+    examples:
+    - icpc_2026_online_ver1/C_solution.md
+    - luogu/P1377_solution.md
+  BFS:
+    group: 图论
+    targets:
+    - new
+    proposed: BFS
+    count: 2
+    examples:
+    - luogu/P1126_solution.md
+    - nowcoder_summer_holiday_competition6/G_solution.md
+  CDQ分治:
+    group: DP
+    targets:
+    - new
+    proposed: CDQ 分治
+    count: 2
+    examples:
+    - luogu/P3157_solution.md
+    - luogu/P3810_solution.md
+  LCA:
+    group: 数据结构
+    targets:
+    - '3.12'
+    count: 2
+    examples:
+    - luogu/P3379(tarjan)_solution.md
+    - luogu/P3379_solution.md
+  割点与桥:
+    group: 图论
+    targets:
+    - '4.3'
+    canonical: Tarjan
+    count: 2
+    examples:
+    - luogu/P3469_solution.md
+    - luogu/P8436_solution.md
+  2-SAT:
+    group: 图论
+    targets:
+    - '4.6'
+    count: 2
+    examples:
+    - luogu/P4782_solution.md
+    - luogu/P5782_solution.md
+  强连通分量:
+    group: 图论
+    targets:
+    - '4.4'
+    canonical: Tarjan
+    count: 2
+    examples:
+    - luogu/P4782_solution.md
+    - luogu/P5782_solution.md
+  双连通分量:
+    group: 图论
+    targets:
+    - '4.3'
+    canonical: Tarjan
+    count: 2
+    examples:
+    - luogu/P8435_solution.md
+    - luogu/P8436_solution.md
+  树的直径:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 树的直径与重心
+    canonical: 树上问题
+    count: 1
+    examples:
+    - ccpc_2025_invitation_zhengzhou/G_solution.md
+  反悔贪心:
+    group: 思想
+    targets:
+    - new
+    proposed: 贪心
+    canonical: 贪心
+    count: 1
+    examples:
+    - codeforces/gym101047F_solution.md
+  莫比乌斯反演:
+    group: 数学
+    targets:
+    - new
+    proposed: 数论技巧
+    canonical: 数论
+    count: 1
+    examples:
+    - codeforces/gym101055C_solution.md
+  容斥原理:
+    group: 数学
+    targets:
+    - new
+    proposed: 组合数学
+    canonical: 组合数学
+    count: 1
+    examples:
+    - codeforces/gym101055C_solution.md
+  莫队:
+    group: 数据结构
+    targets:
+    - '3.9'
+    canonical: 莫队算法
+    count: 1
+    examples:
+    - codeforces/gym101059D_solution.md
+  约瑟夫问题:
+    group: 数学
+    targets:
+    - new
+    proposed: 约瑟夫问题
+    count: 1
+    examples:
+    - codeforces/gym101064F_solution.md
+  最小生成树:
+    group: 图论
+    targets:
+    - '4.2'
+    count: 1
+    examples:
+    - codeforces/gym104518F_solution.md
+  矩阵快速幂:
+    group: 数学
+    targets:
+    - new
+    proposed: 矩阵快速幂
+    count: 1
+    examples:
+    - codeforces/gym105109D_solution.md
+  状压DP:
+    group: DP
+    targets:
+    - new
+    proposed: 状压 DP
+    count: 1
+    examples:
+    - codeforces/gym106235B_solution.md
+  哈希:
+    group: 字符串
+    targets:
+    - new
+    proposed: 哈希
+    count: 1
+    examples:
+    - codeforces/gym106788B_solution.md
+  扫描线:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 扫描线
+    canonical: 线段树
+    count: 1
+    examples:
+    - greedy_tuition/1_solution.md
+  最小割:
+    group: 图论
+    targets:
+    - new
+    proposed: 网络流
+    canonical: 网络流
+    count: 1
+    examples:
+    - icpc_2025_online_ver2/C_solution.md
+  网络流:
+    group: 图论
+    targets:
+    - new
+    proposed: 网络流
+    count: 1
+    examples:
+    - icpc_2025_online_ver2/C_solution.md
+  0-1Trie:
+    group: 字符串
+    targets:
+    - '6.2'
+    canonical: Trie
+    count: 1
+    examples:
+    - leetcode/leetcode421_solution.md
+  离散化:
+    group: 基础
+    targets:
+    - '1.3'
+    count: 1
+    examples:
+    - leetcode/leetcode699_solution.md
+  树的重心:
+    group: 数据结构
+    targets:
+    - new
+    proposed: 树的直径与重心
+    canonical: 树上问题
+    count: 1
+    examples:
+    - luogu/P1395_solution.md
+  区间DP:
+    group: DP
+    targets:
+    - new
+    proposed: 区间 DP
+    count: 1
+    examples:
+    - luogu/P1435_solution.md
+  带权并查集:
+    group: 图论
+    targets:
+    - new
+    proposed: 并查集
+    canonical: 并查集
+    count: 1
+    examples:
+    - luogu/P1525_solution.md
+  倍增:
+    group: 数据结构
+    targets:
+    - '3.12'
+    canonical: LCA
+    count: 1
+    examples:
+    - luogu/P3379_solution.md
+  树链剖分:
+    group: 数据结构
+    targets:
+    - '3.13'
+    count: 1
+    examples:
+    - luogu/P3384_solution.md
+  线性基:
+    group: 数学
+    targets:
+    - new
+    proposed: 线性基
+    count: 1
+    examples:
+    - luogu/P3812_solution.md
+  高斯消元:
+    group: 数学
+    targets:
+    - new
+    proposed: 高斯消元
+    count: 1
+    examples:
+    - luogu/P3812_solution.md
+  线段树合并:
+    group: 数据结构
+    targets:
+    - '3.15'
+    canonical: 线段树
+    count: 1
+    examples:
+    - luogu/P4556_solution.md
+  权值线段树:
+    group: 数据结构
+    targets:
+    - '3.15'
+    canonical: 线段树
+    count: 1
+    examples:
+    - luogu/P4556_solution.md
+  中国剩余定理:
+    group: 数学
+    targets:
+    - new
+    proposed: 数论技巧
+    canonical: 数论
+    count: 1
+    examples:
+    - nowcoder_summer_holiday_competition7/L_solution.md

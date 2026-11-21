@@ -1,0 +1,206 @@
+sections:
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.1'
+  title: 默认代码模板
+  path: docs/part1-基础模板与常用技巧/01-默认代码模板.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.2'
+  title: Lambda 表达式
+  path: docs/part1-基础模板与常用技巧/02-Lambda表达式.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.3'
+  title: 离散化
+  path: docs/part1-基础模板与常用技巧/03-离散化.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.4'
+  title: 坐标映射（二维转一维 / 一维转二维）
+  path: docs/part1-基础模板与常用技巧/04-坐标映射（二维转一维-一维转二维）.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.5'
+  title: 前缀和与差分
+  path: docs/part1-基础模板与常用技巧/05-前缀和与差分.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.6'
+  title: 双指针求静态数组 mex
+  path: docs/part1-基础模板与常用技巧/06-双指针求静态数组mex.md
+- part: 1
+  part_title: Part 1 基础模板与常用技巧
+  number: '1.7'
+  title: 全排列
+  path: docs/part1-基础模板与常用技巧/07-全排列.md
+- part: 2
+  part_title: Part 2 排序、查找与分治
+  number: '2.1'
+  title: 快速排序
+  path: docs/part2-排序、查找与分治/01-快速排序.md
+- part: 2
+  part_title: Part 2 排序、查找与分治
+  number: '2.2'
+  title: 寻找第 k 小的数
+  path: docs/part2-排序、查找与分治/02-寻找第k小的数.md
+- part: 2
+  part_title: Part 2 排序、查找与分治
+  number: '2.3'
+  title: 逆序对（归并排序）
+  path: docs/part2-排序、查找与分治/03-逆序对（归并排序）.md
+- part: 2
+  part_title: Part 2 排序、查找与分治
+  number: '2.4'
+  title: 二分答案 / 分数规划
+  path: docs/part2-排序、查找与分治/04-二分答案-分数规划.md
+- part: 2
+  part_title: Part 2 排序、查找与分治
+  number: '2.5'
+  title: 子集枚举与 SOS DP
+  path: docs/part2-排序、查找与分治/05-子集枚举与SOSDP.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.1'
+  title: 栈
+  path: docs/part3-数据结构/01-栈.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.2'
+  title: 中缀表达式转后缀表达式
+  path: docs/part3-数据结构/02-中缀表达式转后缀表达式.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.3'
+  title: 后缀表达式求值
+  path: docs/part3-数据结构/03-后缀表达式求值.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.4'
+  title: 单调栈
+  path: docs/part3-数据结构/04-单调栈.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.5'
+  title: 队列
+  path: docs/part3-数据结构/05-队列.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.6'
+  title: 单调队列
+  path: docs/part3-数据结构/06-单调队列.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.7'
+  title: 哈夫曼树 / 哈夫曼编码
+  path: docs/part3-数据结构/07-哈夫曼树-哈夫曼编码.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.8'
+  title: 分块
+  path: docs/part3-数据结构/08-分块.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.9'
+  title: 莫队算法（普通）
+  path: docs/part3-数据结构/09-莫队算法（普通）.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.10'
+  title: 线段树（动态开点 + 区间修改）
+  path: docs/part3-数据结构/10-线段树（动态开点+区间修改）.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.11'
+  title: 树状数组
+  path: docs/part3-数据结构/11-树状数组.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.12'
+  title: 最近公共祖先（LCA，倍增）
+  path: docs/part3-数据结构/12-最近公共祖先（LCA，倍增）.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.13'
+  title: 树链剖分（重链剖分）
+  path: docs/part3-数据结构/13-树链剖分（重链剖分）.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.14'
+  title: 笛卡尔树
+  path: docs/part3-数据结构/14-笛卡尔树.md
+- part: 3
+  part_title: Part 3 数据结构
+  number: '3.15'
+  title: 线段树合并（动态开点权值线段树）
+  path: docs/part3-数据结构/15-线段树合并（动态开点权值线段树）.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.1'
+  title: 单源最短路径
+  path: docs/part4-图论与进阶算法/01-单源最短路径.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.2'
+  title: 最小生成树
+  path: docs/part4-图论与进阶算法/02-最小生成树.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.3'
+  title: Tarjan 算法求无向图双连通分量
+  path: docs/part4-图论与进阶算法/03-Tarjan算法求无向图双连通分量.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.4'
+  title: Tarjan 求强连通分量
+  path: docs/part4-图论与进阶算法/04-Tarjan求强连通分量.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.5'
+  title: 有向图负环判定（SPFA）
+  path: docs/part4-图论与进阶算法/05-有向图负环判定（SPFA）.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.6'
+  title: 2-SAT（Tarjan 强连通分量）
+  path: docs/part4-图论与进阶算法/06-2-SAT（Tarjan强连通分量）.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.1'
+  title: 素数判定：试除法
+  path: docs/part5-数论与数值计算/01-素数判定：试除法.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.2'
+  title: Eratosthenes 筛法
+  path: docs/part5-数论与数值计算/02-Eratosthenes筛法.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.3'
+  title: 线性筛
+  path: docs/part5-数论与数值计算/03-线性筛.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.4'
+  title: 自适应辛普森积分
+  path: docs/part5-数论与数值计算/04-自适应辛普森积分.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.5'
+  title: Nim 博弈（Bouton 定理）
+  path: docs/part5-数论与数值计算/05-Nim博弈（Bouton定理）.md
+- part: 5
+  part_title: Part 5 数论与数值计算
+  number: '5.6'
+  title: 威佐夫博弈（Wythoff Game）
+  path: docs/part5-数论与数值计算/06-威佐夫博弈（WythoffGame）.md
+- part: 6
+  part_title: Part 6 字符串
+  number: '6.1'
+  title: 前缀函数与 KMP 算法
+  path: docs/part6-字符串/01-前缀函数与KMP算法.md
+- part: 6
+  part_title: Part 6 字符串
+  number: '6.2'
+  title: Trie 树
+  path: docs/part6-字符串/02-Trie树.md

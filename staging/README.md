@@ -4,10 +4,22 @@
 
 ## 目录
 
-- `inbox/`：子代理的原始产出，按批次分目录。
-- `snippets/`：去重、编号、补齐元数据后的候选板子。
+- `EXTRACTION_GUIDE.md`：P2 抽取规范（候选格式、ID、编译、禁止事项）。
+- `inbox/E1 … E8/`：子代理的原始产出，按批次分目录。
+- `snippets/<target>/`：去重、编号后的候选板子，供筛选。
 - `appendix/`：PDF 等附录候选（可选）。
 - `INDEX.md`：总看板，用来勾选采用 / 拒绝（P2 生成）。
+
+## P2 流程
+
+```text
+tools/inventory.py        # 盘点 136 篇题解、生成 tags.yml / sections.yml
+tools/make_batches.py     # 分 8 个批次，写 inbox/E*/_files.txt
+8 个抽取子代理           # 写 inbox/E*/*.md 和 _summary.md
+tools/qa_snippets.py      # 校验、去重、复制到 snippets/、生成 INDEX.md
+```
+
+候选统一 `status: pending`，P3 再改 `accepted` / `rejected` / `merged`。
 
 ## 候选状态
 
