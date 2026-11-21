@@ -33,8 +33,8 @@ powershell -ExecutionPolicy Bypass -File tools\install_pandoc.ps1 -Force
 | `env.ps1` | 临时把项目工具加入当前 PowerShell 的 PATH | P0 |
 | `pandoc.cmd` | 直接调用项目内 pandoc | P0 |
 | `verify_env.py` | 检查 Python 依赖、pandoc、git、g++ | P0 |
-| `docx2md.py` | Word → Markdown | P1（待写） |
-| `split_md.py` | 按章节拆分并编号 | P1（待写） |
+| `docx2md.py` | Word → Markdown，按章节拆分并编号 | P1（已实现） |
+| `verify.py` | 校验小节、正文、代码、公式、Callout、链接 | P1（已实现） |
 | `extract_snippets.py` | 从题解抽取候选板子 | P2（待写） |
 | `review.py` | 查看、接受、拒绝候选 | P3（待写） |
 | `merge.py` | dry-run / 合并 / 回滚 | P3（待写） |

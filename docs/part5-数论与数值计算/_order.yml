@@ -1,0 +1,21 @@
+part: 5
+title: Part 5 数论与数值计算
+sections:
+- number: '5.1'
+  title: 素数判定：试除法
+  file: 01-素数判定：试除法.md
+- number: '5.2'
+  title: Eratosthenes 筛法
+  file: 02-Eratosthenes筛法.md
+- number: '5.3'
+  title: 线性筛
+  file: 03-线性筛.md
+- number: '5.4'
+  title: 自适应辛普森积分
+  file: 04-自适应辛普森积分.md
+- number: '5.5'
+  title: Nim 博弈（Bouton 定理）
+  file: 05-Nim博弈（Bouton定理）.md
+- number: '5.6'
+  title: 威佐夫博弈（Wythoff Game）
+  file: 06-威佐夫博弈（WythoffGame）.md

@@ -1,0 +1,8 @@
+title: 算法手册
+version: '2.0'
+source: sources/docx/算法手册1.docx
+source_sha256: 19627033c16c1b10a020c71252a9688d93c0239d7d450398ed1fb13a80efe471
+generated: '2026-11-21'
+parts: 6
+sections: 41
+mode: full

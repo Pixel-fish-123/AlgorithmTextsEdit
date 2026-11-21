@@ -1,0 +1,18 @@
+part: 2
+title: Part 2 排序、查找与分治
+sections:
+- number: '2.1'
+  title: 快速排序
+  file: 01-快速排序.md
+- number: '2.2'
+  title: 寻找第 k 小的数
+  file: 02-寻找第k小的数.md
+- number: '2.3'
+  title: 逆序对（归并排序）
+  file: 03-逆序对（归并排序）.md
+- number: '2.4'
+  title: 二分答案 / 分数规划
+  file: 04-二分答案-分数规划.md
+- number: '2.5'
+  title: 子集枚举与 SOS DP
+  file: 05-子集枚举与SOSDP.md

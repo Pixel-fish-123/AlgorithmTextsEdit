@@ -1,0 +1,21 @@
+part: 4
+title: Part 4 图论与进阶算法
+sections:
+- number: '4.1'
+  title: 单源最短路径
+  file: 01-单源最短路径.md
+- number: '4.2'
+  title: 最小生成树
+  file: 02-最小生成树.md
+- number: '4.3'
+  title: Tarjan 算法求无向图双连通分量
+  file: 03-Tarjan算法求无向图双连通分量.md
+- number: '4.4'
+  title: Tarjan 求强连通分量
+  file: 04-Tarjan求强连通分量.md
+- number: '4.5'
+  title: 有向图负环判定（SPFA）
+  file: 05-有向图负环判定（SPFA）.md
+- number: '4.6'
+  title: 2-SAT（Tarjan 强连通分量）
+  file: 06-2-SAT（Tarjan强连通分量）.md

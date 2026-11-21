@@ -1,0 +1,48 @@
+part: 3
+title: Part 3 数据结构
+sections:
+- number: '3.1'
+  title: 栈
+  file: 01-栈.md
+- number: '3.2'
+  title: 中缀表达式转后缀表达式
+  file: 02-中缀表达式转后缀表达式.md
+- number: '3.3'
+  title: 后缀表达式求值
+  file: 03-后缀表达式求值.md
+- number: '3.4'
+  title: 单调栈
+  file: 04-单调栈.md
+- number: '3.5'
+  title: 队列
+  file: 05-队列.md
+- number: '3.6'
+  title: 单调队列
+  file: 06-单调队列.md
+- number: '3.7'
+  title: 哈夫曼树 / 哈夫曼编码
+  file: 07-哈夫曼树-哈夫曼编码.md
+- number: '3.8'
+  title: 分块
+  file: 08-分块.md
+- number: '3.9'
+  title: 莫队算法（普通）
+  file: 09-莫队算法（普通）.md
+- number: '3.10'
+  title: 线段树（动态开点 + 区间修改）
+  file: 10-线段树（动态开点+区间修改）.md
+- number: '3.11'
+  title: 树状数组
+  file: 11-树状数组.md
+- number: '3.12'
+  title: 最近公共祖先（LCA，倍增）
+  file: 12-最近公共祖先（LCA，倍增）.md
+- number: '3.13'
+  title: 树链剖分（重链剖分）
+  file: 13-树链剖分（重链剖分）.md
+- number: '3.14'
+  title: 笛卡尔树
+  file: 14-笛卡尔树.md
+- number: '3.15'
+  title: 线段树合并（动态开点权值线段树）
+  file: 15-线段树合并（动态开点权值线段树）.md

@@ -1,0 +1,24 @@
+part: 1
+title: Part 1 基础模板与常用技巧
+sections:
+- number: '1.1'
+  title: 默认代码模板
+  file: 01-默认代码模板.md
+- number: '1.2'
+  title: Lambda 表达式
+  file: 02-Lambda表达式.md
+- number: '1.3'
+  title: 离散化
+  file: 03-离散化.md
+- number: '1.4'
+  title: 坐标映射（二维转一维 / 一维转二维）
+  file: 04-坐标映射（二维转一维-一维转二维）.md
+- number: '1.5'
+  title: 前缀和与差分
+  file: 05-前缀和与差分.md
+- number: '1.6'
+  title: 双指针求静态数组 mex
+  file: 06-双指针求静态数组mex.md
+- number: '1.7'
+  title: 全排列
+  file: 07-全排列.md
