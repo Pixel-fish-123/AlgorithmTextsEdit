@@ -94,11 +94,26 @@ def section_targets() -> dict[str, dict]:
 def target_slug(cand: dict) -> str:
     target = str(cand["target"])
     if target == "new":
-        return "new-" + sanitize(cand.get("target_title", "未命名"))
+        return "new/" + sanitize(cand.get("target_title", "未命名"))
     sec = SECTIONS.get(target)
     if sec:
-        return f"part{sec['part']}-{target.replace('.', '-')}-{sanitize(sec['title'])}"
-    return "misc-" + sanitize(target)
+        return f"part{sec['part']}/sec{target}-{sanitize(sec['title'])}"
+    return "misc/" + sanitize(target)
+
+
+def target_sort_key(cand: dict) -> tuple:
+    target = str(cand.get("target"))
+    rec = ALLOWED_RECOMMENDATION_ORDER.get(cand.get("recommendation"), 9)
+    cid = str(cand.get("id", ""))
+    if target == "new":
+        return (99, 99, rec, cid)
+    try:
+        parts = [int(x) for x in target.split(".")]
+        while len(parts) < 2:
+            parts.append(0)
+        return (parts[0], parts[1], rec, cid)
+    except ValueError:
+        return (98, 98, rec, cid)
 
 
 def sanitize(name: str) -> str:
@@ -239,8 +254,11 @@ def main() -> int:
 
     # Copy selected candidates into staging/snippets/<target>/.
     if args.rebuild and SNIPPETS.exists():
-        for path in SNIPPETS.rglob("*.md"):
-            path.unlink()
+        for child in SNIPPETS.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
+            elif child.name != ".gitkeep":
+                child.unlink()
     for cand in selected:
         folder = SNIPPETS / target_slug(cand)
         folder.mkdir(parents=True, exist_ok=True)
@@ -248,14 +266,13 @@ def main() -> int:
         shutil.copyfile(cand["_path"], target_path)
 
     # INDEX
-    selected_sorted = sorted(
-        selected,
-        key=lambda c: (
-            str(c.get("target")),
-            ALLOWED_RECOMMENDATION_ORDER.get(c.get("recommendation"), 9),
-            str(c.get("id")),
-        ),
-    )
+    selected_sorted = sorted(selected, key=target_sort_key)
+    rec_counts = Counter(c.get("recommendation") for c in selected)
+    new_groups: dict[str, list[str]] = defaultdict(list)
+    for cand in selected_sorted:
+        if str(cand.get("target")) == "new":
+            new_groups[str(cand.get("target_title", "未命名"))].append(cand["id"])
+
     lines = [
         "# P2 候选板子看板",
         "",
@@ -264,21 +281,37 @@ def main() -> int:
         "## 使用方式",
         "",
         "- 在“采用”列把 `[ ]` 改成 `[x]`，或直接运行 `python tools/review.py accept <id>`（P3 工具）。",
-        "- 合并前先看 `reports/snippet-audit.md` 和候选文件正文。",
+        "- 合并前先看 `reports/snippet-audit.md` 和候选文件正文；ID 可直接点开。",
         "- 推荐等级：强烈推荐 / 可替代 / 仅参考 / 不建议。",
         "",
         "## 统计",
         "",
         f"- 候选：{len(selected)}",
+        f"- 强烈推荐：{rec_counts.get('强烈推荐', 0)}",
+        f"- 可替代：{rec_counts.get('可替代', 0)}",
+        f"- 仅参考：{rec_counts.get('仅参考', 0)}",
+        f"- 不建议：{rec_counts.get('不建议', 0)}",
         f"- 代码编译 pass：{sum(1 for c in selected if c.get('compile') == 'pass')}",
         f"- not-applicable：{sum(1 for c in selected if c.get('compile') == 'not-applicable')}",
         f"- fail：{sum(1 for c in selected if c.get('compile') == 'fail')}",
         "",
-        "## 候选列表",
+        "## 新增章节候选",
         "",
-        "| 采用 | ID | 标题 | 类型 | 目标 | 来源 | 复杂度 | 编译 | 推荐 | 备注 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| 建议章节 | 候选 |",
+        "|---|---|",
     ]
+    for title, ids in sorted(new_groups.items()):
+        lines.append(f"| {title} | {', '.join(f'`{i}`' for i in ids)} |")
+
+    lines.extend(
+        [
+            "",
+            "## 候选列表",
+            "",
+            "| 采用 | ID | 标题 | 类型 | 目标 | 来源 | 复杂度 | 编译 | 推荐 | 备注 |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+    )
     for cand in selected_sorted:
         target = str(cand.get("target"))
         if target == "new":
@@ -286,9 +319,11 @@ def main() -> int:
         else:
             sec = SECTIONS.get(target)
             target = f"{target} {sec['title']}" if sec else target
+        link = f"snippets/{target_slug(cand)}/{cand.get('id', '')}.md"
         lines.append(
-            "| [ ] | {id} | {title} | {kind} | {target} | `{source}` | {complexity} | {compile} | {rec} | {summary} |".format(
+            "| [ ] | [{id}]({link}) | {title} | {kind} | {target} | `{source}` | {complexity} | {compile} | {rec} | {summary} |".format(
                 id=cand.get("id", ""),
+                link=link,
                 title=cand.get("title", "").replace("|", "\\|"),
                 kind=cand.get("kind", ""),
                 target=target.replace("|", "\\|"),
@@ -321,17 +356,68 @@ def main() -> int:
         "\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n"
     )
 
+    # A shorter list for the first review pass.
+    short = [c for c in selected_sorted if c.get("recommendation") == "强烈推荐"]
+    short_lines = [
+        "# P2 强烈推荐清单",
+        "",
+        f"> 共 {len(short)} 个候选。完整列表见 `staging/INDEX.md`。",
+        "",
+        "| 采用 | ID | 标题 | 目标 | 来源 | 备注 |",
+        "|---|---|---|---|---|---|",
+    ]
+    for cand in short:
+        target = str(cand.get("target"))
+        if target == "new":
+            target = "new: " + str(cand.get("target_title", ""))
+        else:
+            sec = SECTIONS.get(target)
+            target = f"{target} {sec['title']}" if sec else target
+        link = f"snippets/{target_slug(cand)}/{cand.get('id', '')}.md"
+        short_lines.append(
+            "| [ ] | [{id}]({link}) | {title} | {target} | `{source}` | {summary} |".format(
+                id=cand.get("id", ""),
+                link=link,
+                title=cand.get("title", "").replace("|", "\\|"),
+                target=target.replace("|", "\\|"),
+                source=cand.get("source", ""),
+                summary=str(cand.get("summary", "")).replace("|", "\\|"),
+            )
+        )
+    (ROOT / "staging" / "SHORTLIST.md").write_text(
+        "\n".join(short_lines).rstrip() + "\n", encoding="utf-8", newline="\n"
+    )
+
     # Audit report
     batch_counts = Counter(c.get("batch") for c in candidates)
     target_counts = Counter(
         "new" if c.get("target") == "new" else str(c.get("target")) for c in selected
     )
+    rec_counts = Counter(c.get("recommendation") for c in selected)
+    compile_counts = Counter(c.get("compile") for c in selected)
     audit = [
         "# P2 候选板子审计",
         "",
         f"- 原始候选：{len(candidates)}",
         f"- 去重后：{len(selected)}",
         f"- 重复：{len(duplicates)}",
+        "",
+        "## 推荐分布",
+        "",
+        "| 等级 | 数量 |",
+        "|---|---:|",
+        f"| 强烈推荐 | {rec_counts.get('强烈推荐', 0)} |",
+        f"| 可替代 | {rec_counts.get('可替代', 0)} |",
+        f"| 仅参考 | {rec_counts.get('仅参考', 0)} |",
+        f"| 不建议 | {rec_counts.get('不建议', 0)} |",
+        "",
+        "## 编译状态",
+        "",
+        "| 状态 | 数量 |",
+        "|---|---:|",
+        f"| pass | {compile_counts.get('pass', 0)} |",
+        f"| fail | {compile_counts.get('fail', 0)} |",
+        f"| not-applicable | {compile_counts.get('not-applicable', 0)} |",
         "",
         "## 按批次",
         "",
