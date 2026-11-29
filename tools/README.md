@@ -34,7 +34,8 @@ powershell -ExecutionPolicy Bypass -File tools\install_pandoc.ps1 -Force
 | `pandoc.cmd` | 直接调用项目内 pandoc | P0 |
 | `verify_env.py` | 检查 Python 依赖、pandoc、git、g++ | P0 |
 | `docx2md.py` | Word → Markdown，按章节拆分并编号 | P1（已实现） |
-| `verify.py` | 校验小节、正文、代码、公式、Callout、链接 | P1（已实现） |
+| `verify.py` | 对比源 docx 校验首次转换；人工修订后会有意不一致 | P1（已实现） |
+| `audit_code.py` | 检查 docs 代码块，完整程序必须通过编译 | P1 修订（已实现） |
 | `inventory.py` | 盘点题解库，生成 `solutions-inventory.csv`、`tags.yml`、`sections.yml` | P2（已实现） |
 | `make_batches.py` | 把 136 篇题解分成 E1–E8 | P2（已实现） |
 | `qa_snippets.py` | 校验、去重候选，生成 `staging/INDEX.md` | P2（已实现） |

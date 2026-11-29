@@ -107,8 +107,8 @@ sections:
 - part: 3
   part_title: Part 3 数据结构
   number: '3.10'
-  title: 线段树（动态开点 + 区间修改）
-  path: docs/part3-数据结构/10-线段树（动态开点+区间修改）.md
+  title: 线段树（区间赋值 + 区间加法）
+  path: docs/part3-数据结构/10-线段树（区间赋值+区间加法）.md
 - part: 3
   part_title: Part 3 数据结构
   number: '3.11'
@@ -164,6 +164,11 @@ sections:
   number: '4.6'
   title: 2-SAT（Tarjan 强连通分量）
   path: docs/part4-图论与进阶算法/06-2-SAT（Tarjan强连通分量）.md
+- part: 4
+  part_title: Part 4 图论与进阶算法
+  number: '4.7'
+  title: 最小环（Floyd）
+  path: docs/part4-图论与进阶算法/07-最小环（Floyd）.md
 - part: 5
   part_title: Part 5 数论与数值计算
   number: '5.1'

@@ -5,7 +5,7 @@
 | 采用 | ID | 标题 | 目标 | 来源 | 备注 |
 |---|---|---|---|---|---|
 | [ ] | [lg-block-01](snippets/part3/sec3.8-分块/lg-block-01.md) | 块内有序的分块（区间 ≥ c 计数 + 单点修改） | 3.8 分块 | `solutions/luogu/SP18185_solution.md` | 每块维护一份有序副本，支持区间内值不小于 c 的元素计数和单点修改。 |
-| [ ] | [ct-seg-01](snippets/part3/sec3.10-线段树（动态开点+区间修改）/ct-seg-01.md) | 线段树：区间赋值、区间和与第 k 个空位 | 3.10 线段树（动态开点 + 区间修改） | `solutions/hdu/hdu4614_solution.md` | 维护 0/1 序列的区间覆盖与区间和，并支持从某位置起查找第 k 个 0，适合插花、分房、座位分配等模型。 |
+| [ ] | [ct-seg-01](snippets/part3/sec3.10-线段树（区间赋值+区间加法）/ct-seg-01.md) | 线段树：区间赋值、区间和与第 k 个空位 | 3.10 线段树（区间赋值 + 区间加法） | `solutions/hdu/hdu4614_solution.md` | 维护 0/1 序列的区间覆盖与区间和，并支持从某位置起查找第 k 个 0，适合插花、分房、座位分配等模型。 |
 | [ ] | [cf-prime-01](snippets/part5/sec5.1-素数判定：试除法/cf-prime-01.md) | 试除法求不同质因子 | 5.1 素数判定：试除法 | `solutions/codeforces/cf2267C_solution.md` | 用试除法在 O(sqrt(x)) 内返回 x 的所有不同质因子，是 5.1 素数判定的自然扩展。 |
 | [ ] | [ot-trie-01](snippets/part6/sec6.2-Trie树/ot-trie-01.md) | 0-1 Trie 求最大异或对 | 6.2 Trie 树 | `solutions/leetcode/leetcode421_solution.md` | 把非负整数按二进制插入 0-1 Trie，从高位到低位贪心寻找与 x 异或最大的数。 |
 | [ ] | [cf-bit-01](snippets/new/位运算技巧/cf-bit-01.md) | 区间按位或的 O(1) 闭式 | new: 位运算技巧 | `solutions/codeforces/cf2261B_solution.md` | 用最高不同位 k 直接算出 [l, r] 所有整数的按位或：r \| ((1 << (k + 1)) - 1)。 |

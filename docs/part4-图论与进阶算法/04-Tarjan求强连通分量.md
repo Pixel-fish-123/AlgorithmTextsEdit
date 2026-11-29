@@ -11,7 +11,10 @@ status: converted
 
 ## 定义 / 核心思想
 
-求有向图中的强连通分量，强连通分量内处处连通。Tarjan 算法用 `dfn` 和 `low` 配合栈，在 DFS 回溯时把 `low[u] == dfn[u]` 的节点及其上方节点弹出，形成一个强连通分量。
+有向图中任意两点互相可达称为强连通，极大的强连通子图叫强连通分量。Tarjan 算法一次 DFS 求出全部分量：当前点扫描结束时若 `low[u] == dfn[u]`，点栈 `st` 中 `u` 及其上方的点构成一个分量。
+
+- `dfn[u]`：首次访问 `u` 的时间戳。
+- `low[u]`：从 `u` 沿树边向下、再经至多一条指向**栈中**节点的边，能到达的最小时间戳。
 
 ## 适用场景
 
@@ -19,77 +22,120 @@ status: converted
 
 ## 模板代码
 
+与 4.3 的双连通分量模板同一套显式栈骨架：`dfs_stack` 只存点，扫描进度存 `cur[u]`。有向图的边天然不会回头，邻接表直接存点编号，不需要 4.3 的入边编号。
+
+关键在于 `belong` 兼作「在栈中」标记：每个已访问的点恰处两种状态之一——还在 `st` 中（`belong` 为 0），或已归入某分量（`belong` 非零）。
+
+所以扫到已访问的 `next` 时，`!belong[next]` 就表示 `next` 仍在栈中、这条边参与 `low` 更新；分量已完结的点不满足条件，自动被跳过。一次 DFS 结束时根的分量恰好弹出，两个栈自动清空，多次调用无需清理。
+
 ```cpp
-struct SCC {
-    struct edge {
-        int to;
-    };
-    int n;
-    vector<vector<edge>> G;
-    vector<int> dfn, low, bel, stk;
-    vector<bool> instk;
-    int num = 0, cnt = 0;
-    vector<vector<int>> comp;
+using namespace std;
+const int MAXL = 500010;  // 按题目修改
+int N, M;
+int dfn[MAXL], low[MAXL];
+int cur[MAXL];
+int belong[MAXL];
 
-    SCC(int n) : n(n), G(n + 1), dfn(n + 1), low(n + 1), bel(n + 1), instk(n + 1) {}
+int num = 0, cnt = 0;
 
-    void add_edge(int u, int v) {
-        G[u].push_back({v});
-    }
+vector<int> G[MAXL];
+vector<int> st;
+vector<int> ans[MAXL];
 
-    void tarjan(int now) {
-        dfn[now] = low[now] = ++num;
-        stk.push_back(now);
-        instk[now] = true;
-        for (auto &e : G[now]) {
-            int next = e.to;
+vector<int> dfs_stack;
+
+void tarjan(int start) {
+    dfn[start] = low[start] = ++ num;
+    cur[start] = 0;
+
+    dfs_stack.push_back(start);
+    st.push_back(start);
+
+    while (!dfs_stack.empty()) {
+        int now = dfs_stack.back();
+
+        if (cur[now] < G[now].size()) {
+            int next = G[now][cur[now]];
+            cur[now] ++;
+
             if (!dfn[next]) {
-                tarjan(next);
-                low[now] = std::min(low[now], low[next]);
+                dfn[next] = low[next] = ++ num;
+                cur[next] = 0;
+
+                dfs_stack.push_back(next);
+                st.push_back(next);
             }
-            else if (instk[next]) {
+            else if (!belong[next]) {
                 low[now] = std::min(low[now], dfn[next]);
             }
         }
-        if (dfn[now] == low[now]) {
-            ++ cnt;
-            comp.emplace_back();   // 下标从 0 开始，但 cnt 从 1 开始
-            int v;
-            do {
-                v = stk.back(); stk.pop_back();
-                instk[v] = false;
-                bel[v] = cnt;
-                comp.back().push_back(v);
-            } while (v != now);
+        else {
+            if (low[now] == dfn[now]) {
+                cnt ++;
+                while (true) {
+                    int u = st.back();
+                    st.pop_back();
+
+                    ans[cnt].push_back(u);
+                    belong[u] = cnt;
+
+                    if (u == now) break;
+                }
+            }
+
+            dfs_stack.pop_back();
+            if (dfs_stack.empty()) break;
+
+            int parent = dfs_stack.back();
+            low[parent] = std::min(low[parent], low[now]);
         }
     }
-    void work() {
-        for (int i = 1; i <= n; i ++)
-            if (!dfn[i]) tarjan(i);
+}
+
+void solve()
+{
+    cin >> N >> M;
+
+    for (int i = 0; i < M; i ++) {
+        int u, v;
+        cin >> u >> v;
+        G[u].push_back(v);
     }
 
-    // 返回强连通分量个数
-    int scc_count() const { return cnt; }
+    for (int i = 1; i <= N; i ++) {
+        if (!dfn[i]) {
+            tarjan(i);
+        }
+    }
 
-    // 返回每个点所属的分量编号 (1..cnt)
-    const vector<int>& belong() const { return bel; }
+    cout << cnt << endl;
 
-    // 返回所有分量的点集（0‑indexed 顺序，第 i 个对应编号 i+1 的分量）
-    const vector<vector<int>>& components() const { return comp; }
-};
+    for (int i = 1; i <= cnt; i ++) {
+        cout << ans[i].size();
+
+        for (int j = 0; j < ans[i].size(); j ++) {
+            cout << " " << ans[i][j];
+        }
+
+        cout << endl;
+    }
+    return;
+}
 ```
 
 ## 复杂度分析
 
-时间复杂度 $O(n + m)$。
+- **时间** $O(n + m)$：每条边恰好扫描一次，每个点在两个栈中各进出一次。
+- **空间** $O(n + m)$：邻接表占大头，其余数组、两个栈和答案均为 $O(n)$。
 
 ## 易错点 / 注意事项
 
 > [!WARNING]
-> 判断节点是否在栈中用 `in_stack` 数组，不能只用 `dfn` 是否访问过，否则会把已经归入其他强连通分量的点算进来。
+> 更新 `low` 前判断 `!belong[next]`：若 `next` 已访问但 `belong` 非零，它的分量已经完结，这条横叉边通向「下游」、与环无关，必须忽略；否则 `low` 被拖低，弹出条件会在不该触发的点失灵，出现永不弹出的分量。
 
 > [!WARNING]
-> `low[u]` 的更新分两种情况 —— 遇到未访问节点时用子节点的 `low` 更新，遇到已在栈中的节点时用它的 `dfn` 更新，用错会得到错误的分量划分。
+> `low` 的更新分两种：树边孩子退栈时用其 `low` 回传；指向栈中点的边用该点的 `dfn`。用错会得到错误的分量划分。
 
 > [!WARNING]
-> 缩点后要重新建图（去重可选），并统计入度出度时不要重复计数同一条边。
+> 缩点后要按分量标号重新建图（重边可去可不去），度数统计与新图的边口径一致；`belong[u] == belong[v]` 的分量内部边要跳过，否则混入自环。
+

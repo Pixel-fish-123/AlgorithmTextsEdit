@@ -19,3 +19,6 @@ sections:
 - number: '4.6'
   title: 2-SAT（Tarjan 强连通分量）
   file: 06-2-SAT（Tarjan强连通分量）.md
+- number: '4.7'
+  title: 最小环（Floyd）
+  file: 07-最小环（Floyd）.md

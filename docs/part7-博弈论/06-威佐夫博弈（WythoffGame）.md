@@ -23,7 +23,7 @@ $$(\lfloor\ k\varphi\rfloor,\lfloor\ k\varphi\rfloor + k),\ k = 0,1,2,\ldots$$
 
 $$a \leq \ k\varphi < a + 1 \Longleftrightarrow 2a - k \leq \ k\sqrt{5} < 2a + 2 - k \Longleftrightarrow {(2a - k)}^{2} \leq \ 5k^{2} < {(2a + 2 - k)}^{2}$$
 
-三个平方数都用 `long long` 精确计算（$a \leq \ 10^{9}$ 时最大约 $4 \times \ 10^{18}$，仍在 `long long` 范围内），完全规避 $\sqrt{5}$ 的精度问题。满足不等式组即处于必败态，输出 $0$；否则输出 $1$。
+三个平方数都用 `long long` 精确计算（$a \leq 10^{9}$ 时 $(2a-k)^2$ 最大约 $4 \times 10^{18}$，$5k^2$ 最大约 $5 \times 10^{18}$，都小于 `long long` 上限 $9.22 \times 10^{18}$），完全规避 $\sqrt{5}$ 的精度问题。满足不等式组即处于必败态，输出 $0$；否则输出 $1$。
 
 ## 适用场景
 
@@ -113,4 +113,4 @@ int main()
 > 不要用浮点算 $k\varphi$：$a$ 可达 $10^{9}$，浮点误差会判错。用整数不等式 ${(2a - k)}^{2} \leq \ 5k^{2} < {(2a + 2 - k)}^{2}$ 精确比较。
 
 > [!WARNING]
-> $a \leq 10^{9}$ 时 ${(2a - k)}^{2}$ 最大约 $4 \times 10^{18}$，必须开 `long long`。
+> $a \leq 10^{9}$ 时 ${(2a - k)}^{2}$ 最大约 $4 \times 10^{18}$，$5k^2$ 最大约 $5 \times 10^{18}$，都必须开 `long long`。

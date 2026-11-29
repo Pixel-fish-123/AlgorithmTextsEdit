@@ -29,8 +29,8 @@ sections:
   title: 莫队算法（普通）
   file: 09-莫队算法（普通）.md
 - number: '3.10'
-  title: 线段树（动态开点 + 区间修改）
-  file: 10-线段树（动态开点+区间修改）.md
+  title: 线段树（区间赋值 + 区间加法）
+  file: 10-线段树（区间赋值+区间加法）.md
 - number: '3.11'
   title: 树状数组
   file: 11-树状数组.md

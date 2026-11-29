@@ -11,148 +11,144 @@ status: converted
 
 ## 定义 / 核心思想
 
-算法类型：倍增求 LCA（在线算法）。
+最近公共祖先（LCA）：在有根树中，两个点 `u, v` 的 LCA 是同时为它们祖先的节点中深度最大的那个。
 
-预处理：从根出发一次 DFS，记录每个点的深度 `depth` 与直接父亲 `anc[x][0]`；再通过递推
+倍增法先预处理每个点向上跳 $2^j$ 步到达的祖先 `anc[u][j]`，查询时把两个点按二进制拆分向上跳到同一深度，再一起向上跳到 LCA 的下一层。
 
-$$anc\lbrack i\rbrack\lbrack j\rbrack = anc\lbrack anc\lbrack i\rbrack\lbrack j - 1\rbrack\rbrack\lbrack j - 1\rbrack$$
+预处理递推：
 
-预处理出每个点向上跳 $2^{j}$ 步到达的祖先。$N \leq \ 5 \times \ 10^{5} < 2^{19}$，$j$ 取到 $18$ 已足够覆盖任意深度差。注意代码中 `depth[root]=1`、`anc[root][0]=root`——根的祖先指向自身，使"跳出根"的跳跃自动失效（深度不再变化），不需要额外判界。
+$$
+anc[u][0]=parent(u),\qquad
+anc[u][j]=anc[\,anc[u][j-1]\,][j-1].
+$$
 
-查询 `LCA(u, v)` 分三步：
+根的祖先指向自己：`depth[root] = 1`、`anc[root][0] = root`。这样即使跳跃越过根，也会停在根上，不需要额外判空。
 
-1. 深度对齐：保证 $u$ 是较深的点，从高位到低位枚举 $j$，只要 $anc\lbrack u\rbrack\lbrack i\rbrack$ 的深度仍 $\geq \ depth\lbrack v\rbrack$ 就把 $u$ 上跳 $2^{i}$ 步，最终 $u,v$ 同深；
-2. 特判重合：若此时 $u = v$（含询问两点相同的情形），$u$ 本身就是 LCA，直接返回——这一步覆盖了"不保证 $a \neq \ b$"的边界；
-3. 同步上跳：再次从高位到低位，只要 $anc\lbrack u\rbrack\lbrack i\rbrack \neq \ anc\lbrack v\rbrack\lbrack i\rbrack$ 就把两点同时上跳。循环结束后两点恰好位于 LCA 的下一层，答案为 $anc\lbrack u\rbrack\lbrack 0\rbrack$。
-
-从高位枚举是为了用二进制拆分精确凑出任意步数；"跳到不同点才跳"保证了不会越过 LCA。
+预处理遍历用 **BFS / 队列**，不要用递归 DFS：$N$ 可达 $5\times 10^5$，链状树上的递归深度等于 $N$，在默认栈大小下很容易爆栈。BFS 只依赖队列，没有递归深度问题。
 
 ## 适用场景
 
-树上两点间路径、树上距离、树上差分、需要反复求 LCA 的题目。倍增法在线，支持随时插入询问；若询问全部已知，可用 Tarjan 离线做到近似线性。
+树上两点间路径、树上距离、树上差分、需要反复求 LCA 的题目。倍增法在预处理后可以按任意顺序在线回答询问；若询问全部已知，可用 Tarjan 离线做到近似线性。
 
 ## 模板代码
 
 ```cpp
-#include<cmath>
-#include<iostream>
-#include<cstring>
-#include<cstdio>
-#include<algorithm>
-#include<vector>
-#include<queue>
-#include<iomanip>
-#include<string>
-#include<map>
-#include<stack>
-#include<set>
-#include<bitset>
-#include<random>
-#define LL long long
-#define ULL unsigned long long
-#define pair_int pair<int, int>
-#define pair_LL pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const LL MAXL = 5e5 + 10;
-using std::cin;
-using std::cout;
-using std::endl;
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXL = 500000 + 10;
+const int LOG = 20;              // 2^19 = 524288 > 5e5
 
 int N, M, root;
-std::vector<int> G[MAXL];
-int depth[MAXL], fa[MAXL];
-int anc[MAXL][20];
+vector<int> G[MAXL];
+int depth[MAXL];
+int anc[MAXL][LOG + 1];
 
-void init()
-{
-    for (int j = 1; j <= 18; j ++) {
-        for (int i = 1; i <= N ; i ++) {
+void bfs(int rt) {
+    queue<int> q;
+    q.push(rt);
+    depth[rt] = 1;
+    anc[rt][0] = rt;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : G[u]) {
+            if (v == anc[u][0]) continue;   // 跳过父亲
+            depth[v] = depth[u] + 1;
+            anc[v][0] = u;
+            q.push(v);
+        }
+    }
+}
+
+void init() {
+    for (int j = 1; j <= LOG; j++) {
+        for (int i = 1; i <= N; i++) {
             anc[i][j] = anc[anc[i][j - 1]][j - 1];
         }
     }
-    return;
 }
 
-void dfs (int now, int fa)
-{
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next_ = G[now][i];
-        if (next_ == fa) continue;
-        depth[next_] = depth[now] + 1;
-        anc[next_][0] = now;
-        dfs(next_, now);
-    }
-}
+int lca(int u, int v) {
+    if (depth[u] < depth[v]) swap(u, v);
 
-int LCA(int u, int v)
-{
-    if(depth[u] < depth[v]) std::swap(u, v);
-    if(depth[u] > depth[v]) {
-        for (int i = 18 ; i >= 0; i --) {
-            if (depth[anc[u][i]] >= depth[v]) {
-                u = anc[u][i];
-            }
-        }
+    int diff = depth[u] - depth[v];    // 1. 深度对齐：按二进制拆分向上跳
+    for (int j = 0; j <= LOG; j++) {
+        if ((diff >> j) & 1) u = anc[u][j];
     }
-    if(u == v) return u;
-    for(int i = 18 ; i >= 0; i --) {
-        if(anc[u][i] != anc[v][i]) {
-            u = anc[u][i];
-            v = anc[v][i];
+
+    if (u == v) return u;  // 2. 重合则直接返回
+    
+    for (int j = LOG; j >= 0; j--) {  // 3. 一起上跳，停在 LCA 的下一层
+        if (anc[u][j] != anc[v][j]) {
+            u = anc[u][j];
+            v = anc[v][j];
         }
     }
     return anc[u][0];
 }
 
-void solve()
-{
+void solve() {
     cin >> N >> M >> root;
-    for(int i = 0; i < N - 1; i ++) {
+
+    // 多测时清空上一组数据
+    for (int i = 1; i <= N; i++) {
+        G[i].clear();
+        depth[i] = 0;
+        for (int j = 0; j <= LOG; j++) anc[i][j] = 0;
+    }
+
+    for (int i = 0; i < N - 1; i++) {
         int u, v;
         cin >> u >> v;
-        G[u].emplace_back(v);
-        G[v].emplace_back(u);
+        G[u].push_back(v);
+        G[v].push_back(u);
     }
-    depth[root] = 1;
-    anc[root][0] = root;
-    dfs(root, 0);
+
+    bfs(root);
     init();
-    for(int i = 0; i < M; i ++) {
+
+    for (int i = 0; i < M; i++) {
         int u, v;
         cin >> u >> v;
-        cout << LCA(u, v) << endl;
+        cout << lca(u, v) << '\n';
     }
-    return;
 }
 
-int main()
-{
-    //std::ios::sync_with_stdio(false); cin.tie(nullptr); cout.tie(nullptr);
-    int _ = 1;
-    for (int i = 0; i < _; i++) {
-        solve();
-    }
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int T = 1;
+    // cin >> T;
+    while (T--) solve();
     return 0;
 }
 ```
 
 ## 复杂度分析
 
-- 时间复杂度：预处理 $O(N\log\ N)$，单次询问 $O(\log\ N)$，总计 $O((N + M)\log\ N)$。
-- 空间复杂度：$O(N\log\ N)$，倍增表 `anc`。
+- 预处理：BFS 为 $O(N)$，倍增表为 $O(N\log N)$。
+- 单次询问：$O(\log N)$。
+- 空间：$O(N\log N)$，`anc` 占主要部分。
 
 ## 易错点 / 注意事项
 
 > [!WARNING]
-> `depth[root] = 1`、`anc[root][0] = root`：根的祖先指向自身，这样「跳出根」的跳跃自动失效，不需要额外判界。
+> 链状树会让递归 DFS 的调用深度达到 $N$。当 $N$ 达到 $5\times 10^5$ 时，递归可能超过评测机的调用栈上限。本模板使用 BFS 来避免这个问题；用显式栈写迭代 DFS 也可以完成同样的预处理。
 
 > [!WARNING]
-> 倍增表第二维要开到 $\lceil\ \log_{2}\ N\rceil$，$N\  \leq \ 5 \times 10^{5}$ 时开到 20 足够；开小了会漏跳。
+> `depth[root] = 1`、`anc[root][0] = root`：根的祖先指向自身，这样「跳出根」的跳跃会自动停在根上，不需要额外判空。
 
 > [!WARNING]
-> 查询分三步：深度对齐 -> 若已重合直接返回 -> 同步上跳；漏掉「特判重合」这一步，在询问两点相同时会多跳一层。
+> `LOG` 要覆盖最大深度差。$N \le 5\times 10^5$ 时，$2^{19}=524288$，所以 `LOG = 20`（下标 0..20）是安全的；开小了会漏跳。
 
 > [!WARNING]
-> 从高位向低位枚举 $j$，才能用二进制拆分精确凑出任意步数。
+> 查询分三步：深度对齐、若已重合直接返回、同步上跳。漏掉「特判重合」这一步，在询问两点相同时会多跳一层。
+
+> [!WARNING]
+> **祖先不同，决定能不能跳；从大到小，保证一轮跳到位。** 同步上跳时两点已经同深。如果跳到 LCA 或更高，两边就会落在同一个点，所以只有 `anc[u][j] != anc[v][j]` 时才跳。
+
+> [!WARNING]
+> **换根不等于改树。** 如果只换根、不改边，不用重建倍增表。设新根为 `r`，仍用原来的根计算 `lca(u, v)`、`lca(u, r)`、`lca(v, r)`，取三者中按**原根深度**最深的节点，就是新根下 `u` 和 `v` 的 LCA，单次询问仍为 $O(\log N)$。加边、删边才会改变树的结构，原倍增表可能失效；如果要频繁改边，可以考虑 Link-Cut Tree 等动态树做法。

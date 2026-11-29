@@ -11,18 +11,12 @@ status: converted
 
 ## 定义 / 核心思想
 
-算法类型：SPFA + 入队次数计数判负环。
+本题即洛谷 P3385【模板】负环：$T$ 组数据，判断有向图中是否存在从顶点 1 可达的负环，存在输出 `YES`，否则输出 `NO`。
 
-建图：按题意逐行加边——$w \geq \ 0$ 加双向两条边，$w < 0$ 只加 $u \rightarrow \ v$ 的单向边。
+判负环用 SPFA（队列优化的 Bellman-Ford）的路径计数变体：`cnt[x]` 记录当前到 `x` 的最短路候选路径的**边数**，每次松弛成功都把 `cnt[next]` 更新为 `cnt[now] + 1`，无论 `next` 是否已在队列中。
 
-判定原理：从源点 $1$ 出发跑 SPFA（队列优化的 Bellman-Ford）。额外维护 `cnt[x]` 表示点 $x$ 被压入队列的次数：
-
-- 无负环时：最短路边数不超过 $n - 1$，每个点的最短路最多被松弛 $O(n)$ 次，入队次数有界；
-- 存在从 $1$ 可达的负环时：沿着负环每绕一圈，环上点的 `dist` 都会继续变小、无限次触发松弛，环上点会不断重新入队。
-
-因此一旦某点入队次数超过 $n$（`cnt[next] > N`），即可断定存在从 $1$ 出发可达的负环，立即返回；SPFA 自然结束则说明无负环。由于松弛只发生在从 $1$ 可达的点上，判定范围恰好就是"从顶点 $1$ 出发能到达"的负环，与题意一致。
-
-存在输出 `YES`，否则输出 `NO`。
+- 无负环时，最短路可以只走简单路径，边数至多 $n - 1$，`cnt` 永远达不到 $n$；
+- 一旦 `cnt[next] >= N`，这条候选路径至少有 $n$ 条边，必然经过重复点——松弛链严格变小，其中的环只能是负环。
 
 ## 适用场景
 
@@ -31,111 +25,118 @@ status: converted
 ## 模板代码
 
 ```cpp
-#include<math.h>
-#include<iostream>
-#include<cstring>
-#include<stdio.h>
-#include<algorithm>
-#include<vector>
-#include<queue>
-#include<iomanip>
-#include<string>
-#include<map>
-#include<stack>
-#include<set>
-#include<bitset>
-#include<random>
-#define LL long long
-#define ULL unsigned long long
-#define pair_int pair<int, int>
-#define pair_LL pair<LL, LL>
+#include <bits/stdc++.h>
+using namespace std;
+
+using LL = long long;
+using ULL = unsigned long long;
+using PII = pair<int, int>;
+
 const int INF_INT = 0x3f3f3f3f;
 const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const LL MAXL = 3e3 + 5;
-using std::cin;
-using std::cout;
-using std::endl;
-struct edge{
-    int u, v;
+const LL MOD1 = 998244353;
+const LL MOD2 = 1e9 + 7;
+const int MAXL = 3005;  // 按题目修改
+
+int N, M;
+
+struct edge
+{
+    int to, w;
 };
-void add(int x, int y, int w, std::vector<edge> e[])
-{
-    edge next_ = {y, w};
-    e[x].push_back(next_);
-    return;
-}
-bool spfa(std::vector<edge> e[], int N)
-{
-    std::queue<int> q;
-    std::vector<int> dist(N + 2, INF_INT);
-    std::vector<int> cnt(N + 2, 0);
-    std::vector<bool> v(N + 2, false);
-    dist[1] = 0, v[1] = 1;
-    //cnt[1] ++;
-    q.push(1);
+
+vector<edge> G[MAXL];
+
+LL dist[MAXL];
+int cnt[MAXL];
+bool inque[MAXL];
+
+bool spfa(int start) {
+    for (int i = 1; i <= N; i ++) {
+        dist[i] = INF_LL;
+        cnt[i] = 0;
+        inque[i] = false;
+    }
+
+    queue<int> q;
+    dist[start] = 0;
+    inque[start] = true;
+    q.push(start);
+
     while (!q.empty()) {
         int now = q.front();
-        //cout << "now:" << now << endl;
         q.pop();
-        v[now] = 0;
-        for(int i = 0; i < e[now].size(); i ++) {
-            int next_ = e[now][i].u, val = e[now][i].v;
-            //cout << now << "--- >" << next_ << " " << cnt[now] << " " << cnt[next_] << endl;
-            if(dist[next_] > dist[now] + val) {
-                dist[next_] = dist[now] + val;
-                if (!v[next_]) {
-                    v[next_] = 1;
-                    q.push(next_);
-                    cnt[next_] ++;
-                    if(cnt[next_] > N) return 1;
+        inque[now] = false;
+
+        for (auto e : G[now]) {
+            int next = e.to;
+            int w = e.w;
+
+            if (dist[next] > dist[now] + w) {
+                dist[next] = dist[now] + w;
+                cnt[next] = cnt[now] + 1;
+
+                if (cnt[next] >= N) return true;
+
+                if (!inque[next]) {
+                    q.push(next);
+                    inque[next] = true;
                 }
             }
         }
     }
-    return 0;
+
+    return false;
 }
+
 void solve()
 {
-    int N, M;
     cin >> N >> M;
-    std::vector<edge> e[N + 2];
-    for(int i = 0; i < M; i ++) {
-        int x, y, w;
-        cin >> x >> y >> w;
-        add(x, y, w, e);
-        if(w >= 0) add(y, x, w, e);
+    for (int i = 1; i <= N; i ++) {
+        G[i].clear();
     }
-    if(spfa(e, N)) cout << "YES" << endl;
+
+    for (int i = 0; i < M; i ++) {
+        int u, v, w;
+        cin >> u >> v >> w;
+
+        G[u].push_back({v, w});
+
+        if (w >= 0) {
+            G[v].push_back({u, w});
+        }
+    }
+
+    if (spfa(1)) cout << "YES" << endl;
     else cout << "NO" << endl;
-    return;
 }
-int main()
-{
-    /*std::ios::sync_with_stdio(false); cin.tie(nullptr); cout.tie(nullptr);
-    freopen("test.in", "r", stdin);
-    freopen("output.out", "w", stdout);*/
-    int _ = 1;
-    cin >> _;
-    for (int i = 0; i < _; i++) {
-        solve();
-    }
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int T = 1;
+    cin >> T;
+    while (T--) solve();
     return 0;
 }
 ```
 
 ## 复杂度分析
 
-- 时间复杂度：单组数据最坏 $O(nm)$（SPFA 上界，本题规模 $n \leq \ 2 \times \ 10^{3}$、$m \leq \ 3 \times \ 10^{3}$ 完全可过）；负环被检出时往往远早于上界就会触发。
-- 空间复杂度：$O(n + m)$。
+- **时间**：单组最坏 $O(nm)$（SPFA 上界；本题 $n \le 2 \times 10^{3}$、$m \le 3 \times 10^{3}$ 完全可过，负环被检出时往往远早于上界触发）。
+- **空间**：$O(n + m)$。
 
 ## 易错点 / 注意事项
 
 > [!WARNING]
-> 判定条件是「某点入队次数 $> \ n$」，不是 $\geq \ n$；写错会在无负环时误判。
+> 两种计数变体别混：本模板的 `cnt[x]` 是「当前到 `x` 的路径边数」，判定条件为 `cnt[next] >= N`；另一常见写法数「`x` 的入队次数」，判定条件为 `> n`。语义和阈值是配套的，交叉混用会误判或漏判。
 
 > [!WARNING]
-> 题目要的是从顶点 1 出发可达的负环，所以只从 1 号点跑 SPFA，不要对每个点都跑一遍。
+> 题目只要从顶点 1 出发可达的负环，所以只从 1 跑一遍 SPFA，不要对每个点都跑。
 
 > [!WARNING]
-> $w\  \geq \ 0$ 要加双向边，$w\  < \ 0$ 只加单向边——题目说的 $m$ 不是边数，别按 $m$ 开边数组。
+> $w \ge 0$ 加双向边、$w < 0$ 只加单向边，边的实际条数可达 $2m$，容器按 $2m$ 预留。
+
+> [!WARNING]
+> 多组数据记得清空：`G` 在 `solve` 里清，`dist`、`cnt`、`inque` 在 `spfa` 里清。

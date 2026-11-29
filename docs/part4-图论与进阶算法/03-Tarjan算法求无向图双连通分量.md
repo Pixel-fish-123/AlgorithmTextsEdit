@@ -11,84 +11,114 @@ status: converted
 
 ## 定义 / 核心思想
 
-- 割点：设一个无向连通图 G，如果删除某个顶点 u 以及所有和它相关联的边之后，图变得不连通，那么这个点 u 就叫做这个图的割点。
-- 割边：设一个无向连通图 G，如果删除某条边 e 后，图变得不连通，那么这条边 e 就叫做这个图的桥，也叫割边。
-- 点双连通分量：对于两个点 u, v，如果删去任意一个其他点（注意不能删 u, v 自己）都不能让它们失去连通性，就说它们点双连通；一个极大的点双连通子图，就叫点双连通分量。OI Wiki 指出：点双连通关系不具有传递性。
-- 边双连通分量：对于两个点 u, v，如果删去任意一条边都不能让它们失去连通性，就说它们边双连通；一个极大的边双连通子图，就叫边双连通分量。OI Wiki 也强调：边双连通关系具有传递性。
-
-求法：用 `dfn`（时间戳）和 `low`（能回溯到的最早时间戳）做一遍 DFS，通过 `low[v] >= dfn[u]` 判断割点、`low[v] > dfn[u]` 判断割边，并用栈维护当前连通块。
+- **割点**：删除该点及其关联的边后，图的连通块数量增加。
+- **桥（割边）**：删除该边后，图的连通块数量增加。
+- **点双连通分量**：没有割点的极大连通子图，不同点双可共用割点。
+- **边双连通分量**：删去所有桥后剩下的连通块，每个点恰好属于一个边双。
+- `dfn[u]`：首次访问 `u` 的时间戳。
+- `low[u]`：从 `u` 沿树边向下、再至多走一条返祖边，能到达的最小时间戳。
 
 ## 适用场景
 
-求点双连通分量与边双连通分量，也可用于求割点、割边、缩点建树（圆方树）等。
+- **点双**：处理删点后的连通性，也可建圆方树。
+- **边双**：处理删边后的连通性；边双缩点并保留桥得森林，原图连通时是一棵树。
 
 ## 模板代码
 
 ### 点双连通分量（洛谷 P8435）
 
+显式栈只存点编号：扫描进度存 `cur[u]`，进入该点的边编号存 `in_edge[u]`（根为 -1），用来跳过来时的边。
+
+设 `v` 是刚扫描完的点（代码中的 `now`），`u` 是其父节点（`parent`）：
+
+1. 若 `low[v] >= dfn[u]`：`v` 的子树回不到 `u` 的祖先，从 `st` 弹出 `v` 及其上方的点，再把 `u` 写入答案，构成一个点双。
+2. `u` 不从 `st` 弹出，因此可属于多个点双。每个点入栈恰好一次，分量内自然无重复，无需排序去重。
+3. 根没有访问到其他点时（`dfn[start] == num`），单独构成一个分量。末尾的 `st.pop_back()` 与开头的 `st.push_back(start)` 配对，清掉栈底的根。
+
+**点双弹出与割点判定是两回事**：非根 `u` 有孩子 `v` 满足 `low[v] >= dfn[u]` 时 `u` 是割点，根则需要至少两个孩子；但只有一个孩子的根同样要按此条件弹出点双。
+
 ```cpp
 //点双连通分量
+using namespace std;
+const int MAXL = 500010;  // 按题目修改
 int N, M;
 struct edge
 {
     int to, id;
 };
-struct node
-{
-    int u, v;
-};
-vector<edge> G[MAXL];
+
 int dfn[MAXL], low[MAXL];
+int cur[MAXL], in_edge[MAXL];
 int num = 0, cnt = 0;
-vector<node> st;
+
+vector<edge> G[MAXL];
+vector<int> st;
 vector<int> ans[MAXL];
-void tarjan(int now, int in_edge) {
-    dfn[now] = low[now] = ++ num;
 
-    int child = 0;
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
+vector<int> dfs_stack;
 
-        if (!dfn[next]) {
-            child ++;
-            st.push_back({now, next});
+void tarjan(int start) {
+    dfn[start] = low[start] = ++ num;
+    in_edge[start] = -1;
+    cur[start] = 0;
 
-            tarjan(next, id);
-            low[now] = std::min(low[now], low[next]);
+    dfs_stack.push_back(start);
+    st.push_back(start);
 
-            if (low[next] >= dfn[now]) {
-                cnt ++;
+    while (!dfs_stack.empty()) {
+        int now = dfs_stack.back();
 
-                while (true) {
-                    node e = st.back();
-                    st.pop_back();
+        if (cur[now] < G[now].size()) {
+            edge e = G[now][cur[now]];
+            cur[now] ++;
+            int next = e.to;
 
-                    ans[cnt].push_back(e.u);
-                    ans[cnt].push_back(e.v);
+            if (e.id == in_edge[now]) continue;
 
-                    if (e.u == now && e.v == next) break;
-                }
-                std::sort(ans[cnt].begin(), ans[cnt].end());
-                ans[cnt].erase(std::unique(ans[cnt].begin(), ans[cnt].end()), ans[cnt].end());
+            if (!dfn[next]) {
+                dfn[next] = low[next] = ++ num;
+                in_edge[next] = e.id;
+                cur[next] = 0;
+                
+                dfs_stack.push_back(next);
+                st.push_back(next);
+            }
+            else if (dfn[next] < dfn[now]) {
+                low[now] = std::min(low[now], dfn[next]);
             }
         }
-        else if (id != in_edge && dfn[next] < dfn[now]) {
-            st.push_back({now, next});
-            low[now] = std::min(low[now], dfn[next]);
+        else {
+            dfs_stack.pop_back();
+            if (dfs_stack.empty()) break;
+
+            int parent = dfs_stack.back();
+            low[parent] = std::min(low[parent], low[now]);
+
+            if (low[now] >= dfn[parent]) {
+                cnt ++;
+                while (true) {
+                    int u = st.back();
+                    st.pop_back();
+
+                    ans[cnt].push_back(u);
+
+                    if (u == now) break;
+                }
+                ans[cnt].push_back(parent);
+            }
         }
     }
 
-    if (in_edge == -1 && child == 0) {
+    if (dfn[start] == num) {
         cnt ++;
-        ans[cnt].push_back(now);
+        ans[cnt].push_back(start);
     }
+
+    st.pop_back();
 }
 
 void solve()
 {
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
     cin >> N >> M;
 
     for (int i = 0; i < M; i ++) {
@@ -101,7 +131,7 @@ void solve()
 
     for (int i = 1; i <= N; i ++) {
         if (!dfn[i]) {
-            tarjan(i, -1);
+            tarjan(i);
         }
     }
 
@@ -116,69 +146,96 @@ void solve()
 
         cout << endl;
     }
-
-
     return;
 }
 ```
 
 ### 边双连通分量（洛谷 P8436）
 
+当前点 `u`（`now`）扫描结束后，若 `low[u] == dfn[u]`，从 `st` 弹出 `u` 及其上方的点写入 `ans[cnt]`，并用 `belong` 记录分量编号。
+
+- **非根**：返祖边至多回到父节点 `p`（`parent`）或更高，故有返祖边时 `low[u] <= dfn[p]`；否则入边 `p—u` 是桥。
+- **根与孤立点**：没有更早的祖先，扫描结束时必有 `low[u] == dfn[u]`，用同一条件弹出。
+
+子树中已划出的边双先行弹出，栈里剩下的从栈顶到 `u` 的点与 `u` 同属一个边双。一次 DFS 直接得到全部边双，无需另标桥或第二遍遍历。
+
 ```cpp
 //边双连通分量
+using namespace std;
+const int MAXL = 500010;  // 按题目修改
+int N, M;
 struct edge
 {
     int to, id;
 };
 
-int N, M;
-
-vector<edge> G[MAXL];
-int dfn[MAXL], low[MAXL], bel[MAXL];
-bool bridge[MAXN];
+int dfn[MAXL], low[MAXL];
+int cur[MAXL], in_edge[MAXL];
+int belong[MAXL];
 
 int num = 0, cnt = 0;
+
+vector<edge> G[MAXL];
+vector<int> st;
 vector<int> ans[MAXL];
 
-void tarjan(int now, int in_edge) {
-    dfn[now] = low[now] = ++ num;
+vector<int> dfs_stack;
 
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
+void tarjan(int start) {
+    dfn[start] = low[start] = ++ num;
+    in_edge[start] = -1;
+    cur[start] = 0;
 
-        if (!dfn[next]) {
-            tarjan(next, id);
-            low[now] = std::min(low[now], low[next]);
+    dfs_stack.push_back(start);
+    st.push_back(start);
 
-            if (low[next] > dfn[now]) {
-                bridge[id] = true;
+    while (!dfs_stack.empty()) {
+        int now = dfs_stack.back();
+
+        if (cur[now] < G[now].size()) {
+            edge e = G[now][cur[now]];
+            cur[now] ++;
+            int next = e.to;
+
+            if (e.id == in_edge[now]) continue;
+
+            if (!dfn[next]) {
+                dfn[next] = low[next] = ++ num;
+                in_edge[next] = e.id;
+                cur[next] = 0;
+                
+                dfs_stack.push_back(next);
+                st.push_back(next);
+            }
+            else if (dfn[next] < dfn[now]) {
+                low[now] = std::min(low[now], dfn[next]);
             }
         }
-        else if (id != in_edge) {
-            low[now] = std::min(low[now], dfn[next]);
+        else {
+            if (low[now] == dfn[now]) {
+                cnt ++;
+                while (true) {
+                    int u = st.back();
+                    st.pop_back();
+
+                    ans[cnt].push_back(u);
+                    belong[u] = cnt;
+                    
+                    if (u == now) break;
+                }
+            }
+
+            dfs_stack.pop_back();
+            if (dfs_stack.empty()) break;
+
+            int parent = dfs_stack.back();
+            low[parent] = std::min(low[parent], low[now]);
         }
-    }
-}
-
-void dfs(int now) {
-    bel[now] = cnt;
-    ans[cnt].push_back(now);
-
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
-
-        if (bel[next] || bridge[id]) continue;
-
-        dfs(next);
     }
 }
 
 void solve()
 {
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
     cin >> N >> M;
 
     for (int i = 0; i < M; i ++) {
@@ -190,13 +247,8 @@ void solve()
     }
 
     for (int i = 1; i <= N; i ++) {
-        if (!dfn[i]) tarjan(i, -1);
-    }
-
-    for (int i = 1; i <= N; i ++) {
-        if (!bel[i]) {
-            cnt ++;
-            dfs(i);
+        if (!dfn[i]) {
+            tarjan(i);
         }
     }
 
@@ -217,422 +269,18 @@ void solve()
 
 ## 复杂度分析
 
-时间复杂度约为 $O(n + m)$。
+两份模板的时间、空间复杂度均为 $O(n + m)$。
+
+- **时间**：邻接表共扫 $2m$ 条记录，每个点在两个栈中各进出一次；点双每个分量最多额外写入一个父节点，总输出 $O(n)$。
+- **空间**：邻接表占 $O(n + m)$，其余数组、两个点栈和答案均为 $O(n)$。
 
 ## 易错点 / 注意事项
 
 > [!WARNING]
-> 割点的判定有两个条件 —— 根节点需要至少有 2 棵子树，非根节点满足 `low[v] >= dfn[u]`，漏掉根节点的特判会多判割点。
+> 孤立点单独构成一个点双和一个边双；一条桥的两端构成一个点双，但分属两个边双。
 
 > [!WARNING]
-> 割边的判定是 `low[v] > dfn[u]`（严格大于），写成大于等于就变成判割点了。
+> `low[v] == dfn[u]` 时点双模板会弹出分量，但 `v` 的子树仍能经另一条边回到 `u`，树边 `u—v` 不是桥。父子间两条重边就是这种情况。
 
 > [!WARNING]
-> 无向图 DFS 要用「边」而不是「父节点」来防止走回头路，因为可能存在重边；链式前向星里用 `i != (e ^ 1)` 这类写法跳过来时的边。
-
-> [!WARNING]
-> 点双连通分量之间会共用割点，所以统计点数时不能简单累加各分量大小。
-
-## 完整提交代码
-
-下面是本题的完整可提交代码，主函数与输入输出框架都已写好，可直接复制提交。
-
-### 洛谷 P3469 [POI 2008] BLO-Blockade
-
-```cpp
-//
-#include <iostream>
-#include <cstring>
-#include <cstdio>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <iomanip>
-#include <string>
-#include <map>
-#include <stack>
-#include <set>
-#include <bitset>
-#include <random>
-#include <unordered_map>
-#include <cmath>
-#include <numeric>
-#include <sstream>
-// 支持lcm函数
-#define LL long long
-#define ULL unsigned long long
-#define pair_int std::pair<int, int>
-#define pair_LL std::pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const LL MAXL = 1e5 + 5;
-using std::cin;
-using std::cout;
-using std::endl;
-using std::vector;
-#define endl '\n' // 交互题记得去掉
-
-vector<int> G[MAXL];
-int dfn[MAXL], low[MAXL];
-int Tsize[MAXL];
-bool cut[MAXL];
-LL ans[MAXL];
-LL num = 0;
-int N, M;
-void tarjan(int now) {
-    dfn[now] = low[now] = ++ num;
-    Tsize[now] = 1;
-
-    LL flag = 0, sum = 0;
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i];
-
-        if (dfn[next] == 0) {
-            tarjan(next);
-            Tsize[now] += Tsize[next];
-            low[now] = std::min(low[now], low[next]);
-            if (low[next] >= dfn[now]) {
-                flag ++;
-                ans[now] += (LL)Tsize[next] * (N - Tsize[next]);
-                sum += Tsize[next];
-                if (now != 1 || flag > 1) cut[now] = true;
-            }
-        }
-        else low[now] = std::min(low[now], dfn[next]);
-    }
-    if (cut[now]) {
-        ans[now] += (LL)(N - sum - 1) * (sum + 1) + (N - 1);
-    }
-    else {
-        ans[now] = 2 * (N - 1);
-    }
-}
-
-void solve()
-{
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
-
-    cin >> N >> M;
-    for (int i = 0; i < M; i ++) {
-        int u, v;
-
-        cin >> u >> v;
-        G[u].push_back(v);
-        G[v].push_back(u);
-    }
-
-    tarjan(1);
-
-    for (int i = 1; i <= N; i ++) {
-        cout << ans[i] << endl;
-    }
-
-    return;
-}
-
-int main()
-{
-    std::ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-    int _ = 1;
-    // cin >> _;
-    for (int i = 0; i < _; i++)
-    {
-        solve();
-    }
-    return 0;
-}
-```
-
-### 洛谷 P8435 【模板】点双连通分量
-
-```cpp
-//
-#include <iostream>
-#include <cstring>
-#include <cstdio>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <iomanip>
-#include <string>
-#include <map>
-#include <stack>
-#include <set>
-#include <bitset>
-#include <random>
-#include <unordered_map>
-#include <cmath>
-#include <numeric>
-#include <sstream>
-// 支持lcm函数
-#define LL long long
-#define ULL unsigned long long
-#define pair_int std::pair<int, int>
-#define pair_LL std::pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const int MAXL = 5e5 + 10;
-using std::cin;
-using std::cout;
-using std::endl;
-using std::vector;
-#define endl '\n' // 交互题记得去掉
-
-int N, M;
-
-struct edge
-{
-    int to, id;
-};
-
-struct node
-{
-    int u, v;
-};
-
-vector<edge> G[MAXL];
-
-int dfn[MAXL], low[MAXL];
-int num = 0, cnt = 0;
-
-vector<node> st;
-vector<int> ans[MAXL];
-
-
-void tarjan(int now, int in_edge) {
-    dfn[now] = low[now] = ++ num;
-
-    int child = 0;
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
-
-        if (!dfn[next]) {
-            child ++;
-            st.push_back({now, next});
-
-            tarjan(next, id);
-            low[now] = std::min(low[now], low[next]);
-
-            if (low[next] >= dfn[now]) {
-                cnt ++;
-
-                while (true) {
-                    node e = st.back();
-                    st.pop_back();
-
-                    ans[cnt].push_back(e.u);
-                    ans[cnt].push_back(e.v);
-
-                    if (e.u == now && e.v == next) break;
-                }
-                std::sort(ans[cnt].begin(), ans[cnt].end());
-                ans[cnt].erase(std::unique(ans[cnt].begin(), ans[cnt].end()), ans[cnt].end());
-            }
-        }
-        else if (id != in_edge && dfn[next] < dfn[now]) {
-            st.push_back({now, next});
-            low[now] = std::min(low[now], dfn[next]);
-        }
-    }
-
-    if (in_edge == -1 && child == 0) {
-        cnt ++;
-        ans[cnt].push_back(now);
-    }
-}
-
-void solve()
-{
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
-    cin >> N >> M;
-
-    for (int i = 0; i < M; i ++) {
-        int u, v;
-        cin >> u >> v;
-
-        G[u].push_back({v, i});
-        G[v].push_back({u, i});
-    }
-
-    for (int i = 1; i <= N; i ++) {
-        if (!dfn[i]) {
-            tarjan(i, -1);
-        }
-    }
-
-    cout << cnt << endl;
-
-    for (int i = 1; i <= cnt; i ++) {
-        cout << ans[i].size();
-
-        for (int j = 0; j < ans[i].size(); j ++) {
-            cout << " " << ans[i][j];
-        }
-
-        cout << endl;
-    }
-
-
-    return;
-}
-
-int main()
-{
-    std::ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-    int _ = 1;
-    // cin >> _;
-    for (int i = 0; i < _; i++)
-    {
-        solve();
-    }
-    return 0;
-}
-```
-
-### 洛谷 P8436 【模板】边双连通分量
-
-```cpp
-//
-#include <iostream>
-#include <cstring>
-#include <cstdio>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <iomanip>
-#include <string>
-#include <map>
-#include <stack>
-#include <set>
-#include <bitset>
-#include <random>
-#include <unordered_map>
-#include <cmath>
-#include <numeric>
-#include <sstream>
-// 支持lcm函数
-#define LL long long
-#define ULL unsigned long long
-#define pair_int std::pair<int, int>
-#define pair_LL std::pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const int MAXL = 5e5 + 5;
-const int MAXN = 2e6 + 5;
-using std::cin;
-using std::cout;
-using std::endl;
-using std::vector;
-#define endl '\n' // 交互题记得去掉
-
-struct edge
-{
-    int to, id;
-};
-
-int N, M;
-
-vector<edge> G[MAXL];
-int dfn[MAXL], low[MAXL], bel[MAXL];
-bool bridge[MAXN];
-
-int num = 0, cnt = 0;
-vector<int> ans[MAXL];
-
-void tarjan(int now, int in_edge) {
-    dfn[now] = low[now] = ++ num;
-
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
-
-        if (!dfn[next]) {
-            tarjan(next, id);
-            low[now] = std::min(low[now], low[next]);
-            if (low[next] > dfn[now]) {
-                bridge[id] = true;
-            }
-        }
-        else if (id != in_edge) {
-            low[now] = std::min(low[now], dfn[next]);
-        }
-    }
-}
-
-void dfs(int now) {
-    bel[now] = cnt;
-    ans[cnt].push_back(now);
-
-    for (int i = 0; i < G[now].size(); i ++) {
-        int next = G[now][i].to;
-        int id = G[now][i].id;
-
-        if (bel[next] || bridge[id]) continue;
-
-        dfs(next);
-    }
-}
-
-void solve()
-{
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
-    cin >> N >> M;
-
-    for (int i = 0; i < M; i ++) {
-        int u, v;
-        cin >> u >> v;
-
-        G[u].push_back({v, i});
-        G[v].push_back({u, i});
-    }
-
-    for (int i = 1; i <= N; i ++) {
-        if (!dfn[i]) tarjan(i, -1);
-    }
-
-    for (int i = 1; i <= N; i ++) {
-        if (!bel[i]) {
-            cnt ++;
-            dfs(i);
-        }
-    }
-
-    cout << cnt << endl;
-
-    for (int i = 1; i <= cnt; i ++) {
-        cout << ans[i].size();
-
-        for (int j = 0; j < ans[i].size(); j ++) {
-            cout << " " << ans[i][j];
-        }
-
-        cout << endl;
-    }
-    return;
-}
-
-int main()
-{
-    std::ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-    int _ = 1;
-    // cin >> _;
-    for (int i = 0; i < _; i++)
-    {
-        solve();
-    }
-    return 0;
-}
-```
+> 显式 DFS 栈在长链上也要 $O(n)$ 空间，由 `vector` 分配，不占函数调用栈。
