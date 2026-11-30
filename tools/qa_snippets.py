@@ -1,7 +1,8 @@
 """Validate P2 candidates, deduplicate them, and build staging/INDEX.md.
 
 Usage:
-    .venv\\Scripts\\python.exe tools\\qa_snippets.py --rebuild
+    .venv\\Scripts\\python.exe tools\\qa_snippets.py --check
+    .venv\\Scripts\\python.exe tools\\qa_snippets.py --rebuild  # P2 only
 """
 
 from __future__ import annotations
@@ -190,8 +191,19 @@ def validate(cand: dict) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rebuild", action="store_true", help="Rebuild staging/snippets")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Validate P2 inputs without writing")
+    mode.add_argument("--rebuild", action="store_true", help="Rebuild staging/snippets")
     args = parser.parse_args()
+
+    if not args.check:
+        for path in SNIPPETS.rglob("*.md"):
+            meta, _ = split_front_matter(path.read_text(encoding="utf-8"))
+            if meta.get("status") in {"accepted", "rejected", "merged"}:
+                parser.error(
+                    f"P3 review exists in {path.relative_to(ROOT)}; "
+                    "use --check, or regenerate P2 outputs in an isolated copy without staging/snippets"
+                )
 
     global SECTIONS
     SECTIONS = section_targets()
@@ -251,6 +263,17 @@ def main() -> int:
                 duplicates.append((group_sorted[0], other, "目标标题相同"))
                 selected_ids.discard(other["id"])
     selected = [c for c in selected if c["id"] in selected_ids]
+
+    if args.check:
+        problem_count = sum(len(errors) for errors in errors_by_candidate.values())
+        print(f"raw candidates: {len(candidates)}")
+        print(f"selected: {len(selected)}")
+        print(f"duplicates: {len(duplicates)}")
+        print(f"validation issues: {problem_count}")
+        for cid, errors in errors_by_candidate.items():
+            for error in errors:
+                print(f"- {cid}: {error}")
+        return int(problem_count != 0)
 
     # Copy selected candidates into staging/snippets/<target>/.
     if args.rebuild and SNIPPETS.exists():

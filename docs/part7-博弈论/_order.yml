@@ -1,0 +1,18 @@
+part: 7
+title: Part 7 博弈论
+sections:
+- number: '7.1'
+  title: 必胜 / 必败态与 Bash
+  file: 01-必胜必败态与Bash.md
+- number: '7.2'
+  title: Nim 与 Anti-Nim
+  file: 02-Nim与Anti-Nim.md
+- number: '7.3'
+  title: 威佐夫博弈（Wythoff Game）
+  file: 03-威佐夫博弈（WythoffGame）.md
+- number: '7.4'
+  title: Fibonacci Nim（斐波那契博弈）
+  file: 04-FibonacciNim.md
+- number: '7.5'
+  title: SG / mex 与独立子游戏异或
+  file: 05-SG函数与独立子游戏.md

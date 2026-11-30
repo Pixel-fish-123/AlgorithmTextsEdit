@@ -2,12 +2,12 @@
 id: lg-game-01
 title: Anti-Nim（SJ 定理）判定
 kind: addition
-target: '5.5'
+target: '7.2'
 tags: [博弈论, 数学]
 source: solutions/luogu/P4279_solution.md
 source_commit: eb29d10
 complexity: O(n)
-status: pending
+status: rejected
 compile: pass
 recommendation: 仅参考
 batch: E6
@@ -58,8 +58,8 @@ if (!antiNimWin({1, 1, 1})) {
 
 ## 与现有版本的差异
 
-- `docs/5.5` 的主模板是普通 Nim，但“完整提交代码”里已经贴了 P4279 的整题代码；本候选把 SJ 定理提取成独立函数，便于直接调用。
-- 建议作为 5.5 的一个子模板，紧跟普通 Nim 之后，正文补上“全 1 看奇偶、否则看异或”的结论。
+- 抽取时，原 Nim 小节以普通 Nim 为主，P4279 只作为完整提交；本候选将 SJ 定理提取为独立函数。
+- 现对应 7.2「Nim 与 Anti-Nim」。正式稿采用学习路线中处理空堆和反常终态的模板。
 - 没有改算法，只去掉了题目 I/O 和多组数据的循环。
 
 ## 坑点
@@ -69,3 +69,7 @@ if (!antiNimWin({1, 1, 1})) {
 - 空数组不是合法局面，函数对空输入返回 `false`。
 - 输入应保证每堆至少 1 颗；若含 0 堆，`ones == piles.size()` 会把 0 堆算进总数，导致“全为 1”分支误判，调用前应先过滤 0。
 - `xr` 用 `int` 即可；若单堆超过 `2^31-1`，改成 `long long` 并同步修改参数类型。
+
+## P3 评审
+
+不合并此片段，保留作 P4279 的来源参考。路线模板覆盖同一判定，并能处理候选前提之外的零堆和反常终态；详见 [Part 7 评审记录](../../../../reports/p3-part7-review.md)。

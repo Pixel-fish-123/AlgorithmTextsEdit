@@ -189,16 +189,6 @@ sections:
   number: '5.4'
   title: 自适应辛普森积分
   path: docs/part5-数论与数值计算/04-自适应辛普森积分.md
-- part: 5
-  part_title: Part 5 数论与数值计算
-  number: '5.5'
-  title: Nim 博弈（Bouton 定理）
-  path: docs/part5-数论与数值计算/05-Nim博弈（Bouton定理）.md
-- part: 5
-  part_title: Part 5 数论与数值计算
-  number: '5.6'
-  title: 威佐夫博弈（Wythoff Game）
-  path: docs/part5-数论与数值计算/06-威佐夫博弈（WythoffGame）.md
 - part: 6
   part_title: Part 6 字符串
   number: '6.1'
@@ -209,3 +199,28 @@ sections:
   number: '6.2'
   title: Trie 树
   path: docs/part6-字符串/02-Trie树.md
+- part: 7
+  part_title: Part 7 博弈论
+  number: '7.1'
+  title: 必胜 / 必败态与 Bash
+  path: docs/part7-博弈论/01-必胜必败态与Bash.md
+- part: 7
+  part_title: Part 7 博弈论
+  number: '7.2'
+  title: Nim 与 Anti-Nim
+  path: docs/part7-博弈论/02-Nim与Anti-Nim.md
+- part: 7
+  part_title: Part 7 博弈论
+  number: '7.3'
+  title: 威佐夫博弈（Wythoff Game）
+  path: docs/part7-博弈论/03-威佐夫博弈（WythoffGame）.md
+- part: 7
+  part_title: Part 7 博弈论
+  number: '7.4'
+  title: Fibonacci Nim（斐波那契博弈）
+  path: docs/part7-博弈论/04-FibonacciNim.md
+- part: 7
+  part_title: Part 7 博弈论
+  number: '7.5'
+  title: SG / mex 与独立子游戏异或
+  path: docs/part7-博弈论/05-SG函数与独立子游戏.md

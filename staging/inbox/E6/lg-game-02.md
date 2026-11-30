@@ -2,7 +2,7 @@
 id: lg-game-02
 title: Fibonacci Nim 与齐肯多夫表示
 kind: addition
-target: '5.5'
+target: '7.4'
 tags: [博弈论, 数论, 斐波那契]
 source: solutions/luogu/P6487_solution.md
 source_commit: eb29d10
@@ -59,10 +59,10 @@ long long take2 = fibNimFirstMove(10);  // 10 = 8 + 2，返回 2
 
 ## 与现有版本的差异
 
-- `docs/5.5` 已经贴了 P6487 的整题代码，但没有把 Fibonacci Nim 的结论和齐肯多夫表示写成模板；本候选把“预处理斐波那契 + 从大到小贪心”提取成函数。
-- 建议作为 5.5 的第二个博弈子模板，放在 Anti-Nim 之后，正文补充齐肯多夫定理和 $2F_k<F_{k+2}$ 的关键引理。
+- 抽取时，P6487 作为原 Nim 小节的完整提交；本候选将“预处理斐波那契 + 从大到小贪心”提取成函数。
+- 现对应 7.4「Fibonacci Nim（斐波那契博弈）」。正式稿按学习路线放在威佐夫之后，区分首步规则和当前上限。
 - 源代码把斐波那契表开在全局、只建一次；这里为了函数自包含，每次调用重建，项数只有约 75，代价可忽略；多组数据可把表提到函数外。
-- 源代码的循环条件是 `fac[tot-1] <= 1e15`，这里改成 `fib.back() <= n`，对任意 `long long n` 都够用。
+- 原候选的 `fib.back() <= n` 没有检查下一项相加是否溢出；不能据此宣称支持任意 `long long n`。
 
 ## 坑点
 

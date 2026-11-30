@@ -2,7 +2,7 @@
 id: lg-game-01
 title: Anti-Nim（SJ 定理）判定
 kind: addition
-target: '5.5'
+target: '7.2'
 tags: [博弈论, 数学]
 source: solutions/luogu/P4279_solution.md
 source_commit: eb29d10
@@ -58,8 +58,8 @@ if (!antiNimWin({1, 1, 1})) {
 
 ## 与现有版本的差异
 
-- `docs/5.5` 的主模板是普通 Nim，但“完整提交代码”里已经贴了 P4279 的整题代码；本候选把 SJ 定理提取成独立函数，便于直接调用。
-- 建议作为 5.5 的一个子模板，紧跟普通 Nim 之后，正文补上“全 1 看奇偶、否则看异或”的结论。
+- 抽取时，原 Nim 小节以普通 Nim 为主，P4279 只作为完整提交；本候选将 SJ 定理提取为独立函数。
+- 现对应 7.2「Nim 与 Anti-Nim」。正式稿采用学习路线中处理空堆和反常终态的模板。
 - 没有改算法，只去掉了题目 I/O 和多组数据的循环。
 
 ## 坑点

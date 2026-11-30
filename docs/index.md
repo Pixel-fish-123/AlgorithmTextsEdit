@@ -1,6 +1,6 @@
 # 算法手册
 
-> 由 `sources/docx/算法手册1.docx` 自动转换。
+> 由 `sources/docx/算法手册1.docx` 初转，后续以本目录的正式 Markdown 为准。
 
 ## 前置
 
@@ -59,10 +59,17 @@
 - [5.2 Eratosthenes 筛法](part5-数论与数值计算/02-Eratosthenes筛法.md)
 - [5.3 线性筛](part5-数论与数值计算/03-线性筛.md)
 - [5.4 自适应辛普森积分](part5-数论与数值计算/04-自适应辛普森积分.md)
-- [5.5 Nim 博弈（Bouton 定理）](part5-数论与数值计算/05-Nim博弈（Bouton定理）.md)
-- [5.6 威佐夫博弈（Wythoff Game）](part5-数论与数值计算/06-威佐夫博弈（WythoffGame）.md)
 
 ## Part 6 字符串
 
 - [6.1 前缀函数与 KMP 算法](part6-字符串/01-前缀函数与KMP算法.md)
 - [6.2 Trie 树](part6-字符串/02-Trie树.md)
+
+## Part 7 博弈论
+
+- [博弈论学习路线](part7-博弈论/博弈论学习路线.md)
+- [7.1 必胜 / 必败态与 Bash](part7-博弈论/01-必胜必败态与Bash.md)
+- [7.2 Nim 与 Anti-Nim](part7-博弈论/02-Nim与Anti-Nim.md)
+- [7.3 威佐夫博弈（Wythoff Game）](part7-博弈论/03-威佐夫博弈（WythoffGame）.md)
+- [7.4 Fibonacci Nim（斐波那契博弈）](part7-博弈论/04-FibonacciNim.md)
+- [7.5 SG / mex 与独立子游戏异或](part7-博弈论/05-SG函数与独立子游戏.md)

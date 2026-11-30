@@ -20,7 +20,7 @@ tools/make_batches.py     # 分 8 个批次，写 inbox/E*/_files.txt
 tools/qa_snippets.py      # 校验、去重、复制到 snippets/、生成 INDEX.md
 ```
 
-候选统一 `status: pending`，P3 再改 `accepted` / `rejected` / `merged`。
+`inbox/` 保留 P2 的 `status: pending`；P3 在 `snippets/` 中记录评审状态。已有评审时用 `tools/qa_snippets.py --check` 只读校验 P2 输入；生成或重建 P2 产物请使用隔离副本，以免覆盖评审。已完成的评审见[看板](INDEX.md)。
 
 ## 候选状态
 

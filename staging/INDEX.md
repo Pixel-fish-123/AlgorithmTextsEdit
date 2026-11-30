@@ -1,16 +1,18 @@
-# P2 候选板子看板
+# 候选板子看板
 
 > 共 45 个候选；原始产物在 `staging/inbox/`，去重后文件在 `staging/snippets/`。
 
 ## 使用方式
 
-- 在“采用”列把 `[ ]` 改成 `[x]`，或直接运行 `python tools/review.py accept <id>`（P3 工具）。
-- 合并前先看 `reports/snippet-audit.md` 和候选文件正文；ID 可直接点开。
+- 在“采用”列把 `[ ]` 改成 `[x]` 表示采用；“不采用”表示候选初筛未选中，保留来源参考。也可在候选文件中修改 `status`；`tools/review.py` 尚未实现。
+- ID 可直接点开。合并前查阅候选正文与 [P2 历史审计](../reports/snippet-audit.md)。
 - 推荐等级：强烈推荐 / 可替代 / 仅参考 / 不建议。
+- 编译列保留 P2 记录。Part 7 的本地复验见下方整理记录；P3 全部完成后按[统一评审清单](../reports/p3-part7-review.md#p3-完成后的统一评审)评审正式板子。
 
 ## 统计
 
 - 候选：45
+- P3：待筛选 43，初筛不采用 2（[Part 7 整理记录](../reports/p3-part7-review.md)）
 - 强烈推荐：21
 - 可替代：14
 - 仅参考：10
@@ -62,11 +64,11 @@
 | [ ] | [cf-cart-01](snippets/part3/sec3.14-笛卡尔树/cf-cart-01.md) | 笛卡尔树单调栈建树（最左极值 / 支持重复值） | variant | 3.14 笛卡尔树 | `solutions/codeforces/cf1748E_solution.md` | O(n) | pass | 仅参考 | 用单调栈 O(n) 建笛卡尔树，比较符取严格不等号时相等元素保留最左者为祖先，可切换最左最大值/最左最小值语义。 |
 | [ ] | [cf-dijkstra-01](snippets/part4/sec4.1-单源最短路径/cf-dijkstra-01.md) | 最大值 Dijkstra（最大瓶颈路 / 最晚出发时间） | variant | 4.1 单源最短路径 | `solutions/codeforces/gym106728F_solution.md` | O((n + m) log n)，空间 O(n + m) | pass | 可替代 | 把 Dijkstra 的松弛改成 max/min，求最大瓶颈路或最晚出发时间。 |
 | [ ] | [cf-prime-01](snippets/part5/sec5.1-素数判定：试除法/cf-prime-01.md) | 试除法求不同质因子 | addition | 5.1 素数判定：试除法 | `solutions/codeforces/cf2267C_solution.md` | O(sqrt(x)) | pass | 强烈推荐 | 用试除法在 O(sqrt(x)) 内返回 x 的所有不同质因子，是 5.1 素数判定的自然扩展。 |
-| [ ] | [lg-game-01](snippets/part5/sec5.5-Nim博弈（Bouton定理）/lg-game-01.md) | Anti-Nim（SJ 定理）判定 | addition | 5.5 Nim 博弈（Bouton 定理） | `solutions/luogu/P4279_solution.md` | O(n) | pass | 仅参考 | 取到最后一颗石子者输的 Nim 变体，按全为 1 时看堆数奇偶、否则看异或和判定先手胜负。 |
-| [ ] | [lg-game-02](snippets/part5/sec5.5-Nim博弈（Bouton定理）/lg-game-02.md) | Fibonacci Nim 与齐肯多夫表示 | addition | 5.5 Nim 博弈（Bouton 定理） | `solutions/luogu/P6487_solution.md` | O(log_φ n) | pass | 仅参考 | 取数上限为上一次两倍的取石子游戏，用齐肯多夫表示的最小项求先手保证获胜的最少首取。 |
 | [ ] | [ot-kmp-01](snippets/part6/sec6.1-前缀函数与KMP算法/ot-kmp-01.md) | 任意整数序列上的 KMP（匹配后显式回退） | addition | 6.1 前缀函数与 KMP 算法 | `solutions/leetcode/leetcode572_solution.md` | O(n + m) | pass | 可替代 | 把 KMP 写成 vector<T> 版本，匹配成功后显式回退，并可用于树的先序哨兵序列做子树匹配。 |
 | [ ] | [ot-trie-01](snippets/part6/sec6.2-Trie树/ot-trie-01.md) | 0-1 Trie 求最大异或对 | addition | 6.2 Trie 树 | `solutions/leetcode/leetcode421_solution.md` | O(nB)，B 为二进制位数（int 取 31） | pass | 强烈推荐 | 把非负整数按二进制插入 0-1 Trie，从高位到低位贪心寻找与 x 异或最大的数。 |
 | [ ] | [ct-trie-01](snippets/part6/sec6.2-Trie树/ct-trie-01.md) | 整数序列 Trie（差分序列 + 分隔符编码） | variant | 6.2 Trie 树 | `solutions/nowcoder/nowcoder_pt1_solution.md` | O(C·(Σ\|a\|+Σ\|b\|))，C 为单个差值的编码长度；空间 O(C·Σ\|a\|) | pass | 可替代 | 把整数序列的相邻差分编码成 12 字符集后建 Trie，统计有多少序列以给定序列的差分为前缀。 |
+| 不采用 | [lg-game-01](snippets/part7/sec7.2-Nim与Anti-Nim/lg-game-01.md) | Anti-Nim（SJ 定理）判定 | addition | 7.2 Nim 与 Anti-Nim | `solutions/luogu/P4279_solution.md` | O(n) | pass | 仅参考 | 采用路线模板，覆盖零堆和反常终态。 |
+| 不采用 | [lg-game-02](snippets/part7/sec7.4-FibonacciNim（斐波那契博弈）/lg-game-02.md) | Fibonacci Nim 与齐肯多夫表示 | addition | 7.4 Fibonacci Nim（斐波那契博弈） | `solutions/luogu/P6487_solution.md` | O(log_φ n) | pass | 仅参考 | 采用路线模板，区分当前上限并防止加法溢出。 |
 | [ ] | [cf-bit-01](snippets/new/位运算技巧/cf-bit-01.md) | 区间按位或的 O(1) 闭式 | new | new: 位运算技巧 | `solutions/codeforces/cf2261B_solution.md` | O(1) | pass | 强烈推荐 | 用最高不同位 k 直接算出 [l, r] 所有整数的按位或：r \| ((1 << (k + 1)) - 1)。 |
 | [ ] | [cf-bitlcs-01](snippets/new/位并行LCS/cf-bitlcs-01.md) | 位并行 LCS（多字 bitset 优化） | new | new: 位并行 LCS | `solutions/codeforces/gym102307C_solution.md` | O(n * ceil(m / 64)) 时间，O(sigma * ceil(m / 64)) 空间 | pass | 强烈推荐 | 把 LCS 的一行 DP 压成二进制差分向量，用三行位运算做到 O(nm/64)，支持长度超过 64 的串。 |
 | [ ] | [cf-comb-01](snippets/new/组合数（阶乘逆元）/cf-comb-01.md) | 组合数预处理（阶乘 + 阶乘逆元） | new | new: 组合数（阶乘逆元） | `solutions/codeforces/gym106235A_solution.md` | 预处理 O(n)，单次询问 O(1)，空间 O(n) | pass | 强烈推荐 | 模质数下的阶乘与阶乘逆元预处理，O(1) 求 C(n,k)。 |

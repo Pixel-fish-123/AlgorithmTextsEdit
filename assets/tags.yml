@@ -73,8 +73,11 @@ tags:
   博弈论:
     group: 博弈
     targets:
-    - '5.5'
-    - '5.6'
+    - '7.1'
+    - '7.2'
+    - '7.3'
+    - '7.4'
+    - '7.5'
     count: 9
     examples:
     - codeforces/cf2261A_solution.md

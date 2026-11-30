@@ -101,7 +101,7 @@ TAG_MAP: dict[str, dict] = {
     "约瑟夫问题": {"group": "数学", "targets": ["new"], "proposed": "约瑟夫问题"},
     "计算几何": {"group": "数学", "targets": ["new"], "proposed": "计算几何"},
     # 博弈
-    "博弈论": {"group": "博弈", "targets": ["5.5", "5.6"]},
+    "博弈论": {"group": "博弈", "targets": ["7.1", "7.2", "7.3", "7.4", "7.5"]},
     # 字符串
     "KMP": {"group": "字符串", "targets": ["6.1"]},
     "Trie": {"group": "字符串", "targets": ["6.2"]},

@@ -1,9 +1,11 @@
 # tools — 项目脚本
 
-所有脚本都只依赖项目内环境：
+主要工具安装在项目内：
 
 - 便携版 pandoc：`tools/bin/pandoc/pandoc.exe`
 - Python 虚拟环境：`.venv/`
+
+环境检查还需要 PATH 上的 Git、g++；编译审计使用 g++，P2 脚本读取外部题解库。
 
 ## 环境
 
@@ -43,4 +45,5 @@ powershell -ExecutionPolicy Bypass -File tools\install_pandoc.ps1 -Force
 | `merge.py` | dry-run / 合并 / 回滚 | P3（待写） |
 | `build_docx.py` | Markdown → Word / PDF | P4（待写） |
 | `renumber.py` | 重新编号小节 | P3/P4（待写） |
-| `verify.py` | 检查 md、候选、链接、代码围栏 | P1–P4（待写） |
+
+当前 `verify.py` 只做初转对照；覆盖当前手册结构与候选的统一校验入口尚未实现。[当前进度和复验结果](../README.md)见根目录。
