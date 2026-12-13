@@ -1,5 +1,6 @@
 part: 7
 title: Part 7 博弈论
+guide: 博弈论学习路线.md
 sections:
 - number: '7.1'
   title: 必胜 / 必败态与 Bash

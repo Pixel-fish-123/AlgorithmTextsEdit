@@ -15,26 +15,9 @@ import sys
 from pathlib import Path
 
 import docx
-import yaml
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-
-
-def split_front_matter(text: str) -> tuple[dict, str]:
-    if not text.startswith("---\n"):
-        return {}, text
-    end = text.find("\n---\n", 4)
-    if end < 0:
-        return {}, text
-    meta = yaml.safe_load(text[4:end]) or {}
-    return meta, text[end + 5 :]
+from common import FENCED, ROOT, code_blocks, count_math, split_front_matter, write_text
 
 
 def load_source(path: Path) -> list[dict]:
@@ -42,7 +25,6 @@ def load_source(path: Path) -> list[dict]:
     sections: list[dict] = []
     part = 0
     current: dict | None = None
-    index = 0
     for p in doc.paragraphs:
         if p.style.name == "Heading 1":
             m = re.match(r"Part\s+(\d+)", p.text.strip())
@@ -51,7 +33,6 @@ def load_source(path: Path) -> list[dict]:
                 current = None
             continue
         if p.style.name == "Heading 2":
-            index += 1
             current = {
                 "part": part,
                 "number": f"{part}.{len([s for s in sections if s['part'] == part]) + 1}",
@@ -100,52 +81,23 @@ def load_docs(docs: Path) -> dict[str, dict]:
             "path": path,
             "meta": meta,
             "body": body,
-            "math": count_math(body),
+            "math": sum(count_math(body)),
             "callouts": body.count("> [!WARNING]"),
             "headings": re.findall(r"^#{2,3}\s+(.+)$", body, flags=re.M),
-            "code": extract_code(body),
+            "code": [code.splitlines() for _, _, code in code_blocks(body)],
         }
     return result
 
 
-def extract_code(text: str) -> list[list[str]]:
-    blocks: list[list[str]] = []
-    current: list[str] | None = None
-    fence = ""
-    for line in text.split("\n"):
-        if current is None:
-            m = re.match(r"^(`{3,})", line)
-            if m:
-                current = []
-                fence = m.group(1)
-        elif line.startswith(fence):
-            blocks.append(current)
-            current = None
-        else:
-            current.append(line)
-    return blocks
-
-
 def strip_markdown(text: str) -> str:
-    lines = text.split("\n")
     out: list[str] = []
-    in_fence = False
-    fence = ""
-    for line in lines:
-        if not in_fence:
-            m = re.match(r"^(`{3,})", line)
-            if m:
-                in_fence = True
-                fence = m.group(1)
-                continue
-            if line.startswith("> [!WARNING]"):
-                continue
-            line = re.sub(r"^>\s?", "", line)
-            line = re.sub(r"^#{1,6}\s+", "", line)
-            line = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", line)
-            out.append(line)
-        elif line.startswith(fence):
-            in_fence = False
+    for line in FENCED.sub("", text).splitlines():
+        if line.startswith("> [!WARNING]"):
+            continue
+        line = re.sub(r"^>\s?", "", line)
+        line = re.sub(r"^#{1,6}\s+", "", line)
+        line = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", line)
+        out.append(line)
     body = "\n".join(out)
     body = re.sub(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", " ", body, flags=re.S)
     body = re.sub(r"(?<!\\)\$(.+?)(?<!\\)\$", " ", body, flags=re.S)
@@ -159,28 +111,6 @@ def normalize(text: str) -> str:
 def normalize_source(text: str) -> str:
     text = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", text)
     return normalize(text)
-
-
-def count_math(text: str) -> int:
-    lines = text.split("\n")
-    out: list[str] = []
-    in_fence = False
-    fence = ""
-    for line in lines:
-        if not in_fence:
-            m = re.match(r"^(`{3,})", line)
-            if m:
-                in_fence = True
-                fence = m.group(1)
-                continue
-            out.append(line)
-        elif line.startswith(fence):
-            in_fence = False
-    body = "\n".join(out)
-    display = re.findall(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", body, flags=re.S)
-    body = re.sub(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", "", body, flags=re.S)
-    inline = re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$", body, flags=re.S)
-    return len(display) + len(inline)
 
 
 def trim_blank(lines: list[str]) -> list[str]:

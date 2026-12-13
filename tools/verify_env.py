@@ -5,11 +5,8 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
-
-ROOT = Path(__file__).resolve().parent.parent
-PANDOC = ROOT / "tools" / "bin" / "pandoc" / "pandoc.exe"
+from common import PANDOC, ROOT
 
 
 def run(cmd: list[str]) -> str:

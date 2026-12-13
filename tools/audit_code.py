@@ -7,44 +7,16 @@ mean the snippet depends on globals/context, not necessarily a syntax error.
 
 from __future__ import annotations
 
-import re
 import subprocess
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
-TMP = ROOT / ".tmp" / "code_audit"
+from common import DOCS, ROOT, code_blocks, write_text
 
 
 def extract_blocks(text: str) -> list[tuple[int, str]]:
-    blocks: list[tuple[int, str]] = []
-    lines = text.splitlines()
-    in_fence = False
-    lang = ""
-    start = 0
-    buf: list[str] = []
-    fence = ""
-    for i, line in enumerate(lines, 1):
-        if not in_fence:
-            m = re.match(r"^(`{3,})(\w*)$", line.strip())
-            if m:
-                in_fence = True
-                fence = m.group(1)
-                lang = m.group(2)
-                start = i
-                buf = []
-        elif line.startswith(fence):
-            if lang in ("cpp", "c++", ""):
-                blocks.append((start, "\n".join(buf)))
-            in_fence = False
-        else:
-            buf.append(line)
-    return blocks
+    return [(line, code) for line, lang, code in code_blocks(text) if lang in ("cpp", "c++", "")]
 
 
-def compile_block(name: str, code: str, prefix: bool) -> tuple[bool, str]:
-    TMP.mkdir(parents=True, exist_ok=True)
-    src = TMP / f"{name}.cpp"
+def compile_block(code: str, prefix: bool) -> tuple[bool, str]:
     text = code
     if prefix:
         text = (
@@ -55,9 +27,9 @@ def compile_block(name: str, code: str, prefix: bool) -> tuple[bool, str]:
             "using PII = pair<int, int>;\n"
             + code
         )
-    src.write_text(text, encoding="utf-8")
     result = subprocess.run(
-        ["g++", "-std=c++17", "-fsyntax-only", "-I.", str(src)],
+        ["g++", "-std=c++17", "-fsyntax-only", "-I.", "-x", "c++", "-"],
+        input=text,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -71,15 +43,12 @@ def compile_block(name: str, code: str, prefix: bool) -> tuple[bool, str]:
 
 
 def main() -> int:
-    if TMP.exists():
-        for p in TMP.glob("*"):
-            p.unlink()
     rows = []
     for path in sorted(DOCS.rglob("*.md")):
         text = path.read_text(encoding="utf-8")
-        for idx, (line, code) in enumerate(extract_blocks(text), 1):
+        for line, code in extract_blocks(text):
             standalone = "int main" in code
-            ok, err = compile_block(f"{path.stem}_{idx}", code, prefix=not standalone)
+            ok, err = compile_block(code, prefix=not standalone)
             rows.append((path, line, standalone, ok, err))
 
     complete = [r for r in rows if r[2]]
@@ -126,9 +95,7 @@ def main() -> int:
             ]
         )
 
-    (ROOT / "reports" / "code-audit.md").write_text(
-        "\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n"
-    )
+    write_text(ROOT / "reports" / "code-audit.md", "\n".join(lines).rstrip() + "\n")
     print(
         f"blocks: {len(rows)}, complete: {len(complete)} "
         f"(fail {len(complete_fail)}), fragments: {len(fragments)} "

@@ -7,7 +7,7 @@ tags: [分块, 二分, 排序]
 source: solutions/luogu/SP18185_solution.md
 source_commit: eb29d10
 complexity: 建块 O(n log √n)，单次查询/修改 O(√n log √n)
-status: pending
+status: accepted
 compile: pass
 recommendation: 强烈推荐
 batch: E6
@@ -104,13 +104,13 @@ struct SqrtBlock {
 std::vector<int> a = {0, 5, 1, 4, 2, 3};   // a[0] 占位
 SqrtBlock sb(a);
 int x = sb.query(1, 5, 3);                 // 3（5、4、3）
-sb.update(2, 0);
+sb.update(3, 0);                            // 将 4 改成 0
 int y = sb.query(1, 5, 3);                 // 2
 ```
 
 ## 与现有版本的差异
 
-- `docs/3.8` 目前只有建块的 `build()`，没有查询和修改；本候选补齐了可实际使用的 `query()` / `update()`，属于同一小节的 `addition`。
+- 3.8 已有建块骨架和 LOJ 6278 的区间加、区间计数例题。本候选改为单点赋值，不需要块懒标记；查询改为统计不小于阈值的元素个数。合并时可只补这两处差异。
 - 源题解 `SP18185` 的 `query()` 在“两端同块”分支写成了 `for (int i = 1; i <= r; ++i)`，起点是 1 而不是 `l`，会多统计 `[1, l-1]`。本候选已改为从 `l` 开始，这是必须修掉的实质缺陷。
 - 源题解的 `getCnt()` 用手写二分；这里改用 `std::lower_bound`，语义相同且更不容易写错。
 
@@ -123,3 +123,21 @@ int y = sb.query(1, 5, 3);                 // 2
 - `lower_bound` 返回第一个 $\ge val$ 的位置，块内数量是 `r - first + 1`；若全部小于 `val`，`first = r+1`，结果为 0。
 - 修改后必须把整个块重新拷贝到 `sorted` 并重排，不能只改一个位置，否则有序副本失效。
 - 时间复杂度带一个 $\log$：查询 $O(\sqrt n\log\sqrt n)$，修改 $O(\sqrt n\log\sqrt n)$；若值域小、操作多，可以考虑值域分块或树套树。
+
+## P3 评审
+
+精简采用。接在 3.8 的 LOJ 6278 例题后，复用其 `query`、`add` 和 `resort`，不重复收录 `SqrtBlock`。以下写法依赖例题的懒标记，不能直接套在本候选的无标记版本上。
+
+```cpp
+int count_ge(int l, int r, LL c) {
+    return r - l + 1 - query(l, r, c);
+}
+
+void assign_point(int pos, LL val) {
+    int b = bi[pos];
+    arr[pos] = val - add[b];  // 真实值为 arr[pos] + add[b]
+    resort(b);
+}
+```
+
+示例：初始数组为 `[5, 1, 4, 2, 3]`，`count_ge(1, 5, 3)` 返回 3；执行 `assign_point(3, 0)` 后再查，返回 2。

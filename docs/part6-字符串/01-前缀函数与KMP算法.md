@@ -96,44 +96,16 @@ vector<int> find_occurrences(std::string text, std::string pattern) {
 > **原理**：`next[n]` 是整串的最长真 border。`s` 有周期 `p`，当且仅当长度为 `n - p` 的前缀是整串的 border——所以最短周期对应最长 border。例：`s = abcab` 时最长 border 是 `ab`，答案是 `abc`。
 
 ```cpp
-//
 #include <iostream>
-#include <cstring>
-#include <cstdio>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <iomanip>
 #include <string>
-#include <map>
-#include <stack>
-#include <set>
-#include <bitset>
-#include <random>
-#include <unordered_map>
-#include <cmath>
-#include <numeric>
-#include <sstream>
-#include <array>
-// 支持lcm函数
-#define LL long long
-#define ULL unsigned long long
-#define pair_int std::pair<int, int>
-#define pair_LL std::pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const int MAXL = 0;
+#include <vector>
+
 using std::cin;
 using std::cout;
-using std::endl;
 using std::vector;
-#define endl '\n' // 交互题记得去掉
 
 void solve()
 {
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
     int n;
     cin >> n;
 
@@ -164,22 +136,14 @@ void solve()
 
     vector<int> next = Get_Next(s);
 
-    cout << n - next[n] << endl;
-
-    return;
+    cout << n - next[n] << '\n';
 }
 
 int main()
 {
     std::ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    cout.tie(nullptr);
-    int _ = 1;
-    // cin >> _;
-    for (int i = 0; i < _; i ++)
-    {
-        solve();
-    }
+    solve();
     return 0;
 }
 ```
@@ -189,54 +153,27 @@ int main()
 > [!TIP]
 > **题意**：文本中每出现敏感词就删除，删除后左右两段拼接、可能又拼出新的敏感词，求最终剩下的串。
 >
-> **做法**：逐字符压栈，栈里每个位置存「到此为止敏感词已匹配的长度 −1」。新字符从栈顶记录的长度继续匹配：不中就沿失配指针回跳（第 249–263 行），匹配满就把栈顶弹出 `m` 个字符，完成一次删除。
+> **做法**：逐字符压栈，栈里每个位置存「到此为止敏感词已匹配的长度 −1」。新字符从栈顶记录的长度继续匹配：失配时沿 `next` 回跳，匹配满就把栈顶弹出 `m` 个字符，完成一次删除。
 >
 > **删除后为什么不用重头匹配**：弹栈后新栈顶存的长度就是拼接处的匹配状态，下一个字符直接接着比。
 >
 > **复杂度**：每个字符进栈一次、至多弹出一次，回跳量被均摊，$O(n + m)$。
 
 ```cpp
-//
 #include <iostream>
-#include <cstring>
-#include <cstdio>
-#include <algorithm>
-#include <vector>
-#include <queue>
-#include <iomanip>
 #include <string>
-#include <map>
-#include <stack>
-#include <set>
-#include <bitset>
-#include <random>
-#include <unordered_map>
-#include <cmath>
-#include <numeric>
-#include <sstream>
-#include <array>
-// 支持lcm函数
-#define LL long long
-#define ULL unsigned long long
-#define pair_int std::pair<int, int>
-#define pair_LL std::pair<LL, LL>
-const int INF_INT = 0x3f3f3f3f;
-const LL INF_LL = 1e18;
-const LL mod = 998244353;
-const int MAXL = 1e6 + 5;
+#include <vector>
+
 using std::cin;
 using std::cout;
-using std::endl;
 using std::vector;
-#define endl '\n' // 交互题记得去掉
 
+const int MAXL = 1e6 + 5;
 int stk1[MAXL];
 char stk2[MAXL];
 int top1;
 void solve()
 {
-    // std::cout << std::fixed << std::setprecision(2);
-    // std::cout.unsetf(std::ios::fixed);
     std::string s1, s2;
     cin >> s1 >> s2;
 
@@ -289,32 +226,14 @@ void solve()
         x ++;
     }
 
-    std::string ans;
-
-    while (top1) {
-        ans.push_back(stk2[-- top1]);
-    }
-
-    //cout << ans << endl;
-
-    for (int i = (int)ans.size() - 1; i >= 0; i --) {
-        cout << ans[i];
-    }
-
-    return;
+    cout.write(stk2, top1);
 }
 
 int main()
 {
     std::ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    cout.tie(nullptr);
-    int _ = 1;
-    // cin >> _;
-    for (int i = 0; i < _; i ++)
-    {
-        solve();
-    }
+    solve();
     return 0;
 }
 ```

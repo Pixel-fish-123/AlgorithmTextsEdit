@@ -4,9 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS = Path(r"D:\MyProject\acm-icpc\solutions")
-INBOX = ROOT / "staging" / "inbox"
+from common import INBOX, SOLUTIONS, write_text
 
 E7_FOLDERS = {
     "ccpc_2025_invitation_zhengzhou",
@@ -39,6 +37,8 @@ def chunks(items: list[Path], count: int) -> list[list[Path]]:
 
 
 def main() -> int:
+    if not SOLUTIONS.is_dir():
+        raise SystemExit(f"Missing solution directory: {SOLUTIONS}")
     files = sorted(SOLUTIONS.glob("**/*.md"))
     codeforces = [p for p in files if p.parent.name == "codeforces"]
     luogu = [p for p in files if p.parent.name == "luogu"]
@@ -59,11 +59,8 @@ def main() -> int:
 
     for name, group in batches.items():
         folder = INBOX / name
-        folder.mkdir(parents=True, exist_ok=True)
         lines = [p.relative_to(SOLUTIONS).as_posix() for p in group]
-        (folder / "_files.txt").write_text(
-            "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
-        )
+        write_text(folder / "_files.txt", "\n".join(lines) + "\n")
         print(f"{name}: {len(group)}")
     print(f"total: {len(assigned)}")
     return 0

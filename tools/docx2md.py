@@ -26,23 +26,11 @@ import docx
 import yaml
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parent.parent
-PANDOC = ROOT / "tools" / "bin" / "pandoc" / "pandoc.exe"
+from common import PANDOC, ROOT, count_math, sanitize_filename, write_text
+
 SOURCE = ROOT / "sources" / "docx" / "算法手册1.docx"
 WORK_DOCX = ROOT / ".tmp" / "docx2md_work.docx"
 RAW_MD = ROOT / ".tmp" / "docx2md_raw.md"
-
-
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-
-
-def load_yaml(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
 def sha256(path: Path) -> str:
@@ -51,14 +39,6 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
-
-
-def sanitize_filename(name: str) -> str:
-    name = name.replace("/", "-").replace("\\", "-")
-    name = re.sub(r'[:*?"<>|]', "-", name)
-    name = re.sub(r"\s+", "", name)
-    name = re.sub(r"-{2,}", "-", name)
-    return name.strip(" .-")
 
 
 def remove_front_matter(doc: docx.Document) -> None:
@@ -360,25 +340,7 @@ def demote_headings(lines: list[str]) -> list[str]:
     return out
 
 
-def count_math(text: str) -> tuple[int, int]:
-    """Count display and inline math spans outside fenced code."""
-    lines = text.split("\n")
-    outside: list[str] = []
-    in_fence = False
-    for line in lines:
-        if line.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if not in_fence:
-            outside.append(line)
-    body = "\n".join(outside)
-    display = re.findall(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", body, flags=re.S)
-    body = re.sub(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", "", body, flags=re.S)
-    inline = re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$", body, flags=re.S)
-    return len(display), len(inline)
-
-
-def build_index(front: list[dict], parts: list[dict], out_dir: Path) -> str:
+def build_index(front: list[dict], parts: list[dict]) -> str:
     lines = [
         "# 算法手册",
         "",
@@ -471,7 +433,7 @@ def write_docs(
         out_dir / "_meta.yml",
         yaml.safe_dump(meta, allow_unicode=True, sort_keys=False),
     )
-    write_text(out_dir / "index.md", build_index(front, index_parts, out_dir))
+    write_text(out_dir / "index.md", build_index(front, index_parts))
     written.extend([out_dir / "_meta.yml", out_dir / "index.md"])
     return written
 
